@@ -3,9 +3,9 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "@/components/construction/construction.css";
+import "@/components/build-intro/build-intro.css";
 import { profile, siteUrl } from "@/data/portfolio";
 import { EditorialPointerInteractions } from "@/components/editorial-pointer-interactions";
-import { SitePreloader } from "@/components/site-preloader";
 import { ConstructionPreferences } from "@/components/construction/construction-preferences";
 
 export const metadata: Metadata = {
@@ -74,14 +74,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem('project-jerico-preloader-seen')==='true'||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('preloader-skip')}else{document.documentElement.classList.add('preloader-pending')}}catch(e){document.documentElement.classList.add('preloader-pending')}`,
+            __html: `(function(){if(location.pathname!=='/')return;var h=document.documentElement,e=true,s=false;if(matchMedia('(prefers-reduced-motion: reduce)').matches){h.dataset.buildIntro='complete';return}try{e=localStorage.getItem('project-jerico-build-animation')!=='off'}catch(_){}try{s=sessionStorage.getItem('project-jerico-live-build-v2')==='done'}catch(_){}h.dataset.buildRequested=e&&!s?'true':'false';h.dataset.buildIntro=e&&!s?'pending':'complete';setTimeout(function(){if(h.dataset.buildIntro==='pending')h.dataset.buildIntro='complete'},15000)})()`,
           }}
         />
       </head>
       <body>
         <ConstructionPreferences>
-          <SitePreloader />
           <EditorialPointerInteractions />
+          <noscript><style>{".build-controls { display: none; }"}</style></noscript>
           <a className="skip-link" href="#main-content">Skip to content</a>
           <div data-site-content>{children}</div>
         </ConstructionPreferences>

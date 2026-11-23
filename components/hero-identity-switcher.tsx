@@ -3,6 +3,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { MeasurementOverlay } from "@/components/measurement-overlay";
+import { BuildCharacters } from "@/components/build-intro/build-characters";
 
 const identities = [
   { label: "Creative Developer", lines: ["CREATIVE", "DEVELOPER"] },
@@ -32,13 +33,17 @@ export function HeroIdentitySwitcher() {
             id="hero-title"
             className={"hero-title" + (hasChanged ? " hero-title-" + direction : "")}
             key={`${activeIndex}-${direction}`}
+            data-build="type"
+            data-build-phase="hero"
+            data-build-order="2"
+            aria-label={activeIdentity.label}
           >
-            {activeIdentity.lines.map((line) => <span key={line}>{line}</span>)}
+            {activeIdentity.lines.map((line) => <span key={line} aria-hidden="true"><BuildCharacters text={line} /></span>)}
           </h1>
         </div>
-        <MeasurementOverlay variant="horizontal" targetSelector=".hero-title span" />
+        <MeasurementOverlay variant="horizontal" targetSelector=".hero-title > span" />
       </div>
-      <div className="hero-title-controls" aria-label="Choose professional identity">
+      <div className="hero-title-controls" aria-label="Choose professional identity" data-build="controls" data-build-phase="hero" data-build-order="3">
         <span className="hero-title-count" aria-label={`Title ${activeIndex + 1} of ${identities.length}`}>
           {String(activeIndex + 1).padStart(2, "0")} / {String(identities.length).padStart(2, "0")}
         </span>

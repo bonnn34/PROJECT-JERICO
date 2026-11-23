@@ -3,6 +3,16 @@
 .hero :is(.hero-kicker, .hero-tags, .hero-media, .hero-media-caption, .hero-location, .hero-intro, .hero-brand-lockup, .hero-index) { animation: none; }
 .global-agent-overlay { position: fixed; z-index: 85; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; contain: strict; }
 .global-agent-overlay * { pointer-events: none; animation: none !important; transition: none !important; }
+.global-agent-overlay[data-active-section="hero"] { z-index: 110; clip-path: none !important; }
+.hero-title-controls { position: relative; }
+.construction-skip { position: absolute; z-index: 2; right: 0; top: 0; display: flex; gap: 14px; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font: 700 9px var(--mono); cursor: pointer; }
+.construction-skip[hidden] { display: none; }
+.wordmark { position: relative; }
+.site-preloader.preloader-signature { display: none; position: absolute; inset: -5px 0; width: 100%; min-width: 0; padding: 0; z-index: 2; background: var(--paper); color: var(--ink); pointer-events: none; grid-template-rows: 1fr; }
+html[data-pj-signature="drawing"] .preloader-signature { display: grid; }
+.preloader-signature .preloader-stage { width: 34px; }
+.preloader-signature :is(.preloader-rail, .preloader-status-panel, .preloader-stage-code) { display: none; }
+.preloader-signature .preloader-monogram { color: var(--ink); }
 .global-agent-overlay text { font: 700 8px/1 "Courier New", monospace; letter-spacing: .25px; }
 .construction-selection { fill: none; stroke: currentColor; stroke-width: .8; }
 .construction-handle { fill: var(--paper); stroke: currentColor; stroke-width: .8; }
@@ -21,6 +31,7 @@
   will-change: translate, scale;
 }
 [data-construction-effect="style"] { border-color: var(--construction-border, var(--line)) !important; }
+.project-open[data-construction-target] { transform-origin: center; }
 [data-construction-state="active"] :is(.measurement-overlay, .blueprint-selection-frame, .blueprint-handle, .editorial-project-preview) { opacity: 0 !important; visibility: hidden !important; }
 [data-construction-state="active"]::before { opacity: 0 !important; }
 .project-card[data-construction-state="active"] .project-visual img { transform: none; transition: none; }

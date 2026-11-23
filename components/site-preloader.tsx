@@ -1,124 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ProjectJericoMark } from "@/components/project-jerico-logo";
 
-const SESSION_KEY = "project-jerico-preloader-seen";
-const CONSTRUCTION_DURATION = 1450;
-const COMPLETION_HOLD = 300;
-const CURTAIN_DURATION = 620;
-const SAFETY_TIMEOUT = 4500;
-
-type PreloaderPhase = "constructing" | "complete" | "exiting";
-
+/** The original PJ drawing now shares the live opening, inside the real brand. */
 export function SitePreloader() {
-  const [isVisible, setVisible] = useState(true);
-  const [isReady, setReady] = useState(false);
-  const [phase, setPhase] = useState<PreloaderPhase>("constructing");
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const shouldSkip = reducedMotion || document.documentElement.classList.contains("preloader-skip");
-    const siteContent = document.querySelector<HTMLElement>("[data-site-content]");
-
-    if (shouldSkip) {
-      setVisible(false);
-      document.documentElement.dataset.siteReady = "true";
-      window.dispatchEvent(new Event("project-jerico:ready"));
-      return;
-    }
-
-    let disposed = false;
-    let hasFinished = false;
-    const timers = new Set<number>();
-    const eventController = new AbortController();
-    document.body.classList.add("preloader-active", "preloader-lock");
-    if (siteContent) {
-      siteContent.inert = true;
-      siteContent.setAttribute("aria-hidden", "true");
-    }
-
-    const schedule = (callback: () => void, delay: number) => {
-      const timer = window.setTimeout(() => {
-        timers.delete(timer);
-        callback();
-      }, delay);
-      timers.add(timer);
-      return timer;
-    };
-
-    const releaseSite = () => {
-      document.body.classList.remove("preloader-lock");
-      if (siteContent) {
-        siteContent.inert = false;
-        siteContent.removeAttribute("aria-hidden");
-      }
-    };
-
-    const beginExit = () => {
-      if (hasFinished || disposed) return;
-      hasFinished = true;
-      setReady(true);
-      setPhase("complete");
-      try {
-        window.sessionStorage.setItem(SESSION_KEY, "true");
-      } catch {
-        // Storage may be unavailable in privacy-restricted browsing contexts.
-      }
-
-      schedule(() => {
-        document.documentElement.classList.remove("preloader-pending");
-        document.body.classList.remove("preloader-active");
-        setPhase("exiting");
-        schedule(() => {
-          setVisible(false);
-          releaseSite();
-          document.documentElement.dataset.siteReady = "true";
-          window.dispatchEvent(new Event("project-jerico:ready"));
-        }, CURTAIN_DURATION);
-      }, COMPLETION_HOLD);
-    };
-
-    const waitForApplication = async () => {
-      if (document.readyState !== "complete") {
-        await new Promise<void>((resolve) => window.addEventListener("load", () => resolve(), { once: true, signal: eventController.signal }));
-      }
-
-      if (document.fonts) {
-        try {
-          await document.fonts.ready;
-        } catch {
-          // Font readiness is helpful but must never block access.
-        }
-      }
-      if (!disposed) setReady(true);
-    };
-
-    const construction = new Promise<void>((resolve) => schedule(resolve, CONSTRUCTION_DURATION));
-    const application = waitForApplication();
-    void Promise.all([construction, application]).then(beginExit);
-    schedule(beginExit, SAFETY_TIMEOUT);
-
-    return () => {
-      disposed = true;
-      timers.forEach((timer) => window.clearTimeout(timer));
-      timers.clear();
-      eventController.abort();
-      document.documentElement.classList.remove("preloader-pending");
-      document.body.classList.remove("preloader-active", "preloader-lock");
-      releaseSite();
-    };
-  }, []);
-
-  if (!isVisible) return null;
-
-  return (
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  useEffect(() => { setHost(document.querySelector<HTMLElement>(".wordmark")); }, []);
+  const isReady = false;
+  if (!host) return null;
+  return createPortal(
     <div
-      className={`site-preloader preloader-${phase}`}
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-      aria-busy={!isReady}
+      className="site-preloader preloader-signature"
+      aria-hidden="true"
     >
       <div className="preloader-rail preloader-rail-top" aria-hidden="true">
         <span>PROJECT JERICO / 2026</span>
@@ -155,7 +50,7 @@ export function SitePreloader() {
       <div className="preloader-status-panel">
         <div className="preloader-status-line">
           <span>{isReady ? "COMPOSITION COMPLETE" : "COMPOSITION IN PROGRESS"}</span>
-          <span className="preloader-status-value" data-ready={isReady} aria-hidden="true"><span>—</span><span>100%</span></span>
+          <span className="preloader-status-value" data-ready={isReady} aria-hidden="true"><span>â€”</span><span>100%</span></span>
         </div>
         <div className={`preloader-progress ${isReady ? "is-complete" : ""}`} aria-hidden="true">
           <i />
@@ -166,5 +61,5 @@ export function SitePreloader() {
         </div>
       </div>
     </div>
-  );
+  , host);
 }

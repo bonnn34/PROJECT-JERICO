@@ -43,6 +43,6 @@ export function BuildAnimationControl() {
     <button type="button" role="switch" aria-checked={enabled} aria-label="Build animation" aria-describedby="build-animation-description" disabled={!ready || reducedMotion} onClick={toggle}>
       <span>BUILD ANIMATION</span><span className="build-setting-value">{enabled ? "ON" : "OFF"}<i aria-hidden="true" /></span>
     </button>
-    <p id="build-animation-description">{reducedMotion ? "Off to respect your reduced-motion preference." : "Brief, simulated construction effects as you explore."}</p>
+    <p id="build-animation-description">{reducedMotion ? "Off to respect your reduced-motion preference." : "A live build on your first visit. Replay it anytime."}</p>
   </div>;
 }

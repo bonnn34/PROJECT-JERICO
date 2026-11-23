@@ -10,7 +10,7 @@ export type ConstructionCoordinator = ReturnType<typeof createConstructionCoordi
  * One coordinator per homepage visit, one active section, one short-lived RAF.
  * Pending sections are ordinary visible HTML. Cancellation only removes effects.
  */
-export function createConstructionCoordinator(overlay: SVGSVGElement, completed: Set<string>) {
+export function createConstructionCoordinator(overlay: SVGSVGElement, completed: Set<string>, onOpening: (active: boolean) => void = () => {}) {
   let preferences: Preferences = { ready: false, enabled: false, reducedMotion: false };
   let active: Active | null = null;
   let frame = 0;
@@ -39,10 +39,16 @@ export function createConstructionCoordinator(overlay: SVGSVGElement, completed:
     });
   });
   let sections = collect();
+  document.documentElement.dataset.siteReady = "true";
   const complete = (section: Section, reason: string) => {
     completed.add(section.key);
     section.element.dataset.constructionState = "complete";
     section.element.dataset.constructionReason = reason;
+    if (section.plan.id === "hero") {
+      onOpening(false);
+      document.documentElement.removeAttribute("data-opening");
+      document.documentElement.removeAttribute("data-pj-signature");
+    }
   };
   const finish = (reason: string) => {
     if (!active) return;
@@ -66,7 +72,6 @@ export function createConstructionCoordinator(overlay: SVGSVGElement, completed:
     });
     dirty = false;
   };
-  const siteReady = () => document.documentElement.dataset.siteReady === "true" || document.documentElement.classList.contains("preloader-skip");
   const inView = (section: Section) => section.box.y - viewport.scrollY < viewport.height && section.box.y + section.box.height - viewport.scrollY > viewport.header + 12;
   const eligible = (section: Section) => {
     const top = section.triggerBox.y - viewport.scrollY;
@@ -81,7 +86,7 @@ export function createConstructionCoordinator(overlay: SVGSVGElement, completed:
     if (dirty) measure();
     viewport.scrollX = window.scrollX;
     viewport.scrollY = window.scrollY;
-    if (!preferences.ready || !siteReady() || document.hidden || document.body.classList.contains("nav-open")) return;
+    if (!preferences.ready || document.hidden || document.body.classList.contains("nav-open")) return;
     // Releasing the preloader restores the scrollbar. Let that layout settle
     // before capturing targets so the first ResizeObserver does not cancel Hero.
     if (now < readyAfter) { request(); return; }
@@ -92,6 +97,7 @@ export function createConstructionCoordinator(overlay: SVGSVGElement, completed:
       if (now - lastPaint < frameInterval) { request(); return; }
       lastPaint = now;
       const elapsed = now - active.start;
+      if (active.section.plan.id === "hero" && elapsed > 1700 && document.documentElement.dataset.pjSignature) document.documentElement.removeAttribute("data-pj-signature");
       active.section.element.dataset.constructionTime = String(Math.round(elapsed));
       const paintStart = performance.now();
       active.scene.paint(elapsed, viewport);
@@ -101,6 +107,7 @@ export function createConstructionCoordinator(overlay: SVGSVGElement, completed:
     }
     for (const section of sections) {
       if (completed.has(section.key) || active?.section === section) continue;
+      if (section.plan.id === "hero" && viewport.scrollY > 12) { complete(section,"scroll"); continue; }
       if (section.box.y + section.box.height - viewport.scrollY < viewport.header || section.triggerBox.y + section.triggerBox.height - viewport.scrollY < viewport.header) {
         complete(section, "passed");
       } else if (preferences.reducedMotion) {
@@ -119,6 +126,11 @@ export function createConstructionCoordinator(overlay: SVGSVGElement, completed:
         overlay.dataset.activeSection = section.plan.id;
         overlay.dataset.activeKey = section.key;
         active = { section, scene, start: now, duration: scene.duration };
+        if (section.plan.id === "hero") {
+          document.documentElement.dataset.opening = "active";
+          document.documentElement.dataset.pjSignature = "drawing";
+          onOpening(true);
+        }
         costlyFrames = 0;
         scene.paint(0, viewport);
       }
@@ -128,6 +140,7 @@ export function createConstructionCoordinator(overlay: SVGSVGElement, completed:
   const onScroll = () => {
     const now = performance.now();
     const distance = Math.abs(window.scrollY - previousScroll);
+    if (distance > 1 && active?.section.plan.id === "hero") finish("scroll");
     const speed = distance / Math.max(16, now - previousScrollTime);
     if (distance > viewport.height * .7 || (distance > 100 && speed > 5)) {
       fastUntil = now + 160;
@@ -156,6 +169,7 @@ export function createConstructionCoordinator(overlay: SVGSVGElement, completed:
   };
   const onClick = (event: MouseEvent) => {
     const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest(".construction-skip")) return;
     if (active && target && active.section.element.contains(target)) finish("interaction");
     const link = target?.closest<HTMLAnchorElement>("a[href]");
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -163,9 +177,11 @@ export function createConstructionCoordinator(overlay: SVGSVGElement, completed:
     if (url.origin === location.origin && url.pathname === location.pathname && url.hash) anchor(url.hash);
   };
   const onFocus = (event: FocusEvent) => {
+    if (event.target instanceof Element && event.target.closest(".construction-skip")) return;
     if (active && event.target instanceof Node && active.section.element.contains(event.target)) finish("keyboard");
   };
   const onPointerDown = (event: PointerEvent) => {
+    if (event.target instanceof Element && event.target.closest(".construction-skip")) return;
     // A touch on a card can begin a scroll. Only an actual tap/click commits it.
     if (event.pointerType === "touch") return;
     if (active && event.target instanceof Element && event.target.closest("a,button,[role=button]") && active.section.element.contains(event.target)) finish("interaction");
@@ -205,6 +221,11 @@ export function createConstructionCoordinator(overlay: SVGSVGElement, completed:
   if (location.hash) anchor(location.hash);
 
   return {
+    skipIntro() {
+      if (active?.section.plan.id === "hero") finish("skip");
+      const hero = sections.find(section => section.plan.id === "hero");
+      if (hero) complete(hero,"skip");
+    },
     setPreferences(next: Preferences) {
       preferences = next;
       if (!next.enabled || next.reducedMotion) finish(next.reducedMotion ? "reduced-motion" : "disabled");

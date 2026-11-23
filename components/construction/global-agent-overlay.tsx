@@ -9,6 +9,7 @@ import { useConstructionPreferences } from "./construction-preferences";
 /** Portalled to body so section transforms/overflow never clip the overlay. */
 export function GlobalAgentOverlay() {
   const [mounted, setMounted] = useState(false);
+  const [opening, setOpening] = useState(false);
   const overlayRef = useRef<SVGSVGElement>(null);
   const coordinatorRef = useRef<ConstructionCoordinator | null>(null);
   const preferences = useConstructionPreferences();
@@ -16,7 +17,7 @@ export function GlobalAgentOverlay() {
   useEffect(() => setMounted(true), []);
   useEffect(() => {
     if (!mounted || !overlayRef.current) return;
-    const coordinator = createConstructionCoordinator(overlayRef.current, completed.current);
+    const coordinator = createConstructionCoordinator(overlayRef.current, completed.current, setOpening);
     coordinatorRef.current = coordinator;
     return () => { coordinator.destroy(); coordinatorRef.current = null; };
   }, [mounted]);
@@ -25,8 +26,9 @@ export function GlobalAgentOverlay() {
   }, [mounted, preferences.ready, preferences.enabled, preferences.reducedMotion]); // Theme is deliberately unrelated.
 
   if (!mounted) return null;
+  const skipHost = document.querySelector(".hero-title-controls");
   return createPortal(
-    <svg ref={overlayRef} className="global-agent-overlay" aria-hidden="true" focusable="false" data-global-agent-overlay>
+    <><svg ref={overlayRef} className="global-agent-overlay" aria-hidden="true" focusable="false" data-global-agent-overlay>
       {AGENTS.map((agent, index) => <g key={agent.name} data-global-agent={index} color={agent.color} opacity="0">
         <g data-agent-selection>
           <path data-agent-guides className="construction-guides" />
@@ -42,6 +44,10 @@ export function GlobalAgentOverlay() {
           <g data-agent-tag><rect width="82" height="20" rx="2" fill="currentColor" /><text x="6" y="13" fill="#fff">{String(index + 1).padStart(2, "0")} / {agent.name}</text></g>
         </g>
       </g>)}
-    </svg>, document.body,
+    </svg>
+    {skipHost && createPortal(<button className="construction-skip" hidden={!opening} onClick={event => {
+      coordinatorRef.current?.skipIntro();
+      if (event.detail === 0) document.querySelector<HTMLButtonElement>(".hero-title-buttons button")?.focus({ preventScroll: true });
+    }}>SKIP INTRO <span aria-hidden="true">↗</span></button>,skipHost)}</>, document.body,
   );
 }

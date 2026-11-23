@@ -44,7 +44,7 @@ export function ProjectGallery() {
 
   return (
     <div className="project-gallery">
-      <div className="project-filters" role="group" aria-label="Filter projects">
+      <div className="project-filters" role="group" aria-label="Filter projects" data-build="filters" data-build-phase="work">
         {filters.map((filter) => (
           <button
             key={filter}
@@ -64,6 +64,8 @@ export function ProjectGallery() {
             className={`project-card ${isLeadProject ? "project-card-wide project-card-featured" : ""}`}
             key={project.slug}
             data-project={project.slug}
+            data-build="project"
+            data-build-phase={index < 4 ? "work" : "work-more"}
           >
             <div
               className={`project-visual blueprint-host tone-${project.color}`}
