@@ -1,12 +1,18 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "@/components/construction/construction.css";
 import "@/components/build-intro/build-intro.css";
+import "./phase2.css";
 import { profile, siteUrl } from "@/data/portfolio";
 import { EditorialPointerInteractions } from "@/components/editorial-pointer-interactions";
 import { ConstructionPreferences } from "@/components/construction/construction-preferences";
+
+const display = localFont({ src: "../public/fonts/space-grotesk-latin.woff2", variable: "--font-display", weight: "300 700", display: "swap" });
+const body = localFont({ src: "../public/fonts/manrope-latin.woff2", variable: "--font-body", weight: "200 800", display: "swap" });
+const mono = localFont({ src: "../public/fonts/ibm-plex-mono-400-latin.woff2", variable: "--font-mono", weight: "400", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -61,20 +67,22 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   };
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-type="service" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
+        <meta name="page-type" content="service" />
+        <meta name="site-kind" content="other" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, "\\u003c") }}
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var p=localStorage.getItem('project-jerico-theme');if(p!=='light'&&p!=='dark')p='light';document.documentElement.dataset.theme=p;document.documentElement.dataset.themePreference=p;document.documentElement.style.colorScheme=p;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=p==='dark'?'#0b0b0b':'#f5f2eb'}catch(e){document.documentElement.dataset.theme='light';document.documentElement.dataset.themePreference='light';document.documentElement.style.colorScheme='light'}`,
+            __html: `try{var p=localStorage.getItem('project-jerico-theme');if(p!=='light'&&p!=='dark')p='light';document.documentElement.dataset.theme=p;document.documentElement.dataset.themePreference=p;document.documentElement.style.colorScheme=p;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=p==='dark'?'#262822':'#f5f2eb'}catch(e){document.documentElement.dataset.theme='light';document.documentElement.dataset.themePreference='light';document.documentElement.style.colorScheme='light'}`,
           }}
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){if(location.pathname!=='/')return;var h=document.documentElement,e=true,s=false;if(matchMedia('(prefers-reduced-motion: reduce)').matches){h.dataset.buildIntro='complete';return}try{e=localStorage.getItem('project-jerico-build-animation')!=='off'}catch(_){}try{s=sessionStorage.getItem('project-jerico-live-build-v2')==='done'}catch(_){}h.dataset.buildRequested=e&&!s?'true':'false';h.dataset.buildIntro=e&&!s?'pending':'complete';setTimeout(function(){if(h.dataset.buildIntro==='pending')h.dataset.buildIntro='complete'},15000)})()`,
+            __html: `(function(){if(location.pathname!=='/')return;var h=document.documentElement,e=true,s=false;if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches){h.dataset.buildIntro='complete';return}try{e=localStorage.getItem('project-jerico-build-animation')!=='off';s=localStorage.getItem('jeriqon-intro-seen-v1')==='done'}catch(_){}try{s=s||sessionStorage.getItem('project-jerico-live-build-v2')==='done'}catch(_){}h.dataset.buildPreset='short';h.dataset.buildRequested=e&&!s?'true':'false';h.dataset.buildIntro=e&&!s?'pending':'complete';function release(){if(h.dataset.buildIntro==='pending'){h.dataset.buildIntro='complete';delete h.dataset.buildRequested}}document.addEventListener('focusin',function(e){if(!e.target.closest('[data-build-controls]'))release()});document.addEventListener('pointerdown',function(e){if(!e.target.closest('[data-build-controls]'))release()},{passive:true});document.addEventListener('keydown',function(e){if(e.key==='Escape')release()});setTimeout(release,6500)})()`,
           }}
         />
       </head>
@@ -85,8 +93,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <a className="skip-link" href="#main-content">Skip to content</a>
           <div data-site-content>{children}</div>
         </ConstructionPreferences>
-        <Analytics />
-        <SpeedInsights />
+        {process.env.VERCEL === "1" && <><Analytics /><SpeedInsights /></>}
       </body>
     </html>
   );

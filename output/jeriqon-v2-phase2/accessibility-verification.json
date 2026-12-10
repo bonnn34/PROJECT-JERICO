@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Mobile primary action visible during construction",
+    "Touch menu interrupts construction and opens normally",
+    "Persistent visit marker bypasses opening in a new browser session",
+    "Returning visit does not mount engine overlay",
+    "Tab finishes construction before native focus advances",
+    "Skip-to-content is the first visible keyboard target",
+    "Reduced motion shows finished content without an overlay",
+    "Reduced-motion light keeps finished footer theme colors",
+    "Reduced-motion dark keeps finished footer theme colors",
+    "Late scripts do not restart the opening after watchdog release",
+    "Watchdog restores visible real homepage"
+  ]
+}

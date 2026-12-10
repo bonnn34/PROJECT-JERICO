@@ -29,8 +29,7 @@ export function HeroIdentitySwitcher() {
     <div className="hero-title-system">
       <div className="measurement-host hero-title-measurement-host">
         <div className="hero-title-viewport" aria-live="polite" aria-atomic="true">
-          <h1
-            id="hero-title"
+          <p
             className={"hero-title" + (hasChanged ? " hero-title-" + direction : "")}
             key={`${activeIndex}-${direction}`}
             data-build="type"
@@ -38,8 +37,8 @@ export function HeroIdentitySwitcher() {
             data-build-order="2"
             aria-label={activeIdentity.label}
           >
-            {activeIdentity.lines.map((line) => <span key={line} aria-hidden="true"><BuildCharacters text={line} /></span>)}
-          </h1>
+            <span aria-hidden="true"><BuildCharacters text={activeIdentity.label} /></span>
+          </p>
         </div>
         <MeasurementOverlay variant="horizontal" targetSelector=".hero-title > span" />
       </div>

@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T20:53:43.902Z",
+  "title": "Design System: JERIQON",
+  "extensions": {
+    "colorMeta": {
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Ivory",
+        "tonalRamp": [
+          "oklch(15% 0.0054 85)",
+          "oklch(27% 0.0117 85)",
+          "oklch(39% 0.0153 85)",
+          "oklch(51% 0.0180 85)",
+          "oklch(63% 0.0180 85)",
+          "oklch(75% 0.0153 85)",
+          "oklch(87% 0.0108 85)",
+          "oklch(95% 0.0045 85)"
+        ]
+      },
+      "charcoal": {
+        "role": "primary",
+        "displayName": "Charcoal",
+        "tonalRamp": [
+          "oklch(15% 0.0036 112)",
+          "oklch(27% 0.0078 112)",
+          "oklch(39% 0.0102 112)",
+          "oklch(51% 0.0120 112)",
+          "oklch(63% 0.0120 112)",
+          "oklch(75% 0.0102 112)",
+          "oklch(87% 0.0072 112)",
+          "oklch(95% 0.0030 112)"
+        ]
+      },
+      "graphite": {
+        "role": "primary",
+        "displayName": "Graphite",
+        "tonalRamp": [
+          "oklch(15% 0.0072 137)",
+          "oklch(27% 0.0156 137)",
+          "oklch(39% 0.0204 137)",
+          "oklch(51% 0.0240 137)",
+          "oklch(63% 0.0240 137)",
+          "oklch(75% 0.0204 137)",
+          "oklch(87% 0.0144 137)",
+          "oklch(95% 0.0060 137)"
+        ]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Sand",
+        "tonalRamp": [
+          "oklch(15% 0.0090 76)",
+          "oklch(27% 0.0195 76)",
+          "oklch(39% 0.0255 76)",
+          "oklch(51% 0.0300 76)",
+          "oklch(63% 0.0300 76)",
+          "oklch(75% 0.0255 76)",
+          "oklch(87% 0.0180 76)",
+          "oklch(95% 0.0075 76)"
+        ]
+      },
+      "olive": {
+        "role": "secondary",
+        "displayName": "Olive",
+        "tonalRamp": [
+          "oklch(15% 0.0150 127)",
+          "oklch(27% 0.0325 127)",
+          "oklch(39% 0.0425 127)",
+          "oklch(51% 0.0500 127)",
+          "oklch(63% 0.0500 127)",
+          "oklch(75% 0.0425 127)",
+          "oklch(87% 0.0300 127)",
+          "oklch(95% 0.0125 127)"
+        ]
+      },
+      "lime": {
+        "role": "secondary",
+        "displayName": "Lime",
+        "tonalRamp": [
+          "oklch(15% 0.0300 125)",
+          "oklch(27% 0.0650 125)",
+          "oklch(39% 0.0850 125)",
+          "oklch(51% 0.1000 125)",
+          "oklch(63% 0.1000 125)",
+          "oklch(75% 0.0850 125)",
+          "oklch(87% 0.0600 125)",
+          "oklch(95% 0.0250 125)"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Paper Deep",
+        "tonalRamp": [
+          "oklch(15% 0.0054 82)",
+          "oklch(27% 0.0117 82)",
+          "oklch(39% 0.0153 82)",
+          "oklch(51% 0.0180 82)",
+          "oklch(63% 0.0180 82)",
+          "oklch(75% 0.0153 82)",
+          "oklch(87% 0.0108 82)",
+          "oklch(95% 0.0045 82)"
+        ]
+      },
+      "dark-paper-deep": {
+        "role": "neutral",
+        "displayName": "Dark Paper Deep",
+        "tonalRamp": [
+          "oklch(15% 0.0075 137)",
+          "oklch(27% 0.0163 137)",
+          "oklch(39% 0.0213 137)",
+          "oklch(51% 0.0250 137)",
+          "oklch(63% 0.0250 137)",
+          "oklch(75% 0.0213 137)",
+          "oklch(87% 0.0150 137)",
+          "oklch(95% 0.0063 137)"
+        ]
+      },
+      "light-line": {
+        "role": "neutral",
+        "displayName": "Light Line",
+        "tonalRamp": [
+          "oklch(15% 0.0054 90)",
+          "oklch(27% 0.0117 90)",
+          "oklch(39% 0.0153 90)",
+          "oklch(51% 0.0180 90)",
+          "oklch(63% 0.0180 90)",
+          "oklch(75% 0.0153 90)",
+          "oklch(87% 0.0108 90)",
+          "oklch(95% 0.0045 90)"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Dark Line",
+        "tonalRamp": [
+          "oklch(15% 0.0075 125)",
+          "oklch(27% 0.0163 125)",
+          "oklch(39% 0.0213 125)",
+          "oklch(51% 0.0250 125)",
+          "oklch(63% 0.0250 125)",
+          "oklch(75% 0.0213 125)",
+          "oklch(87% 0.0150 125)",
+          "oklch(95% 0.0063 125)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Studio display",
+        "purpose": "Responsive solid JERIQON hero wordmark."
+      },
+      "headline": {
+        "displayName": "Editorial headline",
+        "purpose": "Section headings with responsive reductions."
+      },
+      "title": {
+        "displayName": "Project title",
+        "purpose": "Project captions and related editorial titles."
+      },
+      "body": {
+        "displayName": "Reading text",
+        "purpose": "Comfortable public reading; extended copy uses 1.75–1.8 line-height."
+      },
+      "label": {
+        "displayName": "Technical annotation",
+        "purpose": "Short indices, dimensions and metadata, not long reading text."
+      },
+      "action": {
+        "displayName": "Public action",
+        "purpose": "Sentence-case primary and secondary action labels."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Primary action, underline and project state easing."
+      },
+      {
+        "name": "action-state",
+        "value": "250ms",
+        "purpose": "Main action hover/press and navigation underline."
+      },
+      {
+        "name": "project-state",
+        "value": "300ms",
+        "purpose": "Fine-pointer project lift."
+      },
+      {
+        "name": "short-intro",
+        "value": "5000ms",
+        "purpose": "Actual-hero construction; two cursors desktop and one below 700px."
+      },
+      {
+        "name": "full-replay",
+        "value": "24000ms",
+        "purpose": "Seven phases across the existing page."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "Remove animated transitions and hover transforms; skip intro."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "drawer-navigation",
+        "value": "900px"
+      },
+      {
+        "name": "stacked-layout",
+        "value": "800px"
+      },
+      {
+        "name": "single-short-cursor",
+        "value": "699px"
+      },
+      {
+        "name": "phone",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Theme-aware filled public action; lime on charcoal in dark mode.",
+      "html": "<a class=\"ds-button ds-primary\" href=\"#work\">View projects <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:48px;padding:10px 20px;border:1px solid var(--ink,#262822);border-radius:4px;font:600 14px var(--sans,Manrope,sans-serif);text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1),color .25s,background-color .25s}.ds-button:hover{transform:translateY(-2px)}.ds-button:active{transform:translateY(1px)}.ds-button:focus-visible{outline:2px solid var(--signal,#414a40);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-button{transition:none}.ds-button:hover,.ds-button:active{transform:none}}.ds-primary{background:var(--active-bg,#262822);color:var(--active-fg,#f5f2eb);border-color:var(--active-bg,#262822)}"
+    },
+    {
+      "name": "Outline action",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary résumé action, filled on hover.",
+      "html": "<a class=\"ds-button ds-outline\" href=\"/resume\">View résumé <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:48px;padding:10px 20px;border:1px solid var(--ink,#262822);border-radius:4px;font:600 14px var(--sans,Manrope,sans-serif);text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1),color .25s,background-color .25s}.ds-button:hover{transform:translateY(-2px)}.ds-button:active{transform:translateY(1px)}.ds-button:focus-visible{outline:2px solid var(--signal,#414a40);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-button{transition:none}.ds-button:hover,.ds-button:active{transform:none}}.ds-outline{color:var(--ink,#262822);background:transparent}.ds-outline:hover{background:var(--active-bg,#262822);color:var(--active-fg,#f5f2eb)}"
+    },
+    {
+      "name": "Category filter",
+      "kind": "button",
+      "refersTo": "filter",
+      "description": "A selected category button with a compact mono count.",
+      "html": "<button class=\"ds-filter\" aria-pressed=\"true\">All <span>07</span></button>",
+      "css": ".ds-filter{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 16px;border:1px solid var(--active-bg,#262822);border-radius:4px;background:var(--active-bg,#262822);color:var(--active-fg,#f5f2eb);font:500 13px/1.5 var(--sans,Manrope,sans-serif);cursor:pointer}.ds-filter span{font:400 11px var(--mono,\"IBM Plex Mono\",monospace)}.ds-filter:hover{border-color:var(--ink,#262822)}.ds-filter:focus-visible{outline:2px solid var(--signal,#414a40);outline-offset:5px}"
+    },
+    {
+      "name": "Skill capsule",
+      "kind": "chip",
+      "refersTo": "skill-tag",
+      "description": "Compact non-interactive capability annotation.",
+      "html": "<span class=\"ds-skill\">NEXT.JS / REACT</span>",
+      "css": ".ds-skill{display:inline-flex;padding:6px 10px;border:1px solid var(--line,#b8b4a8);border-radius:999px;color:var(--muted,#414a40);font:400 11px/1.6 var(--mono,\"IBM Plex Mono\",monospace);letter-spacing:.06em;text-transform:uppercase}"
+    },
+    {
+      "name": "Desktop navigation",
+      "kind": "nav",
+      "description": "Short body-font links with a restrained drawn underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><a href=\"#work\">Work</a><a href=\"#about\">About</a><a href=\"#contact\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:24px}.ds-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;color:var(--ink,#262822);font:400 13px var(--sans,Manrope,sans-serif);text-decoration:none}.ds-nav a::after{content:\"\";position:absolute;bottom:6px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.22,1,.36,1)}.ds-nav a:hover::after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:2px solid var(--signal,#414a40);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-nav a::after{transition:none}}"
+    },
+    {
+      "name": "Circular identity control",
+      "kind": "button",
+      "refersTo": "icon-control",
+      "description": "The portrait role switcher's circular next/previous control geometry.",
+      "html": "<button class=\"ds-open\" aria-label=\"Next professional role\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></button>",
+      "css": ".ds-open{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line,#b8b4a8);border-radius:50%;background:transparent;color:var(--ink,#262822);cursor:pointer;transition:color .22s ease,background-color .22s ease,border-color .22s ease,transform .22s ease}.ds-open:hover{color:var(--active-fg,#f5f2eb);border-color:var(--active-bg,#262822);background:var(--active-bg,#262822);transform:translateY(-2px)}.ds-open:focus-visible{outline:2px solid var(--signal,#414a40);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-open{transition:none}.ds-open:hover{transform:none}}"
+    },
+    {
+      "name": "Open project caption",
+      "kind": "card",
+      "description": "The text portion of an open editorial project presentation; actual project artwork belongs above it.",
+      "html": "<a class=\"ds-project\" href=\"/projects/digital-wedding-invitations\"><div class=\"ds-project-meta\">01 / WEBSITES</div><h3>Digital Wedding Invitations</h3><p>Web Development · Layout design · Content integration</p></a>",
+      "css": ".ds-project{display:block;padding:20px 0 0;background:transparent;color:var(--ink,#262822);text-decoration:none;transition:transform .3s cubic-bezier(.22,1,.36,1)}.ds-project-meta{margin-bottom:12px;color:var(--muted,#414a40);font:400 11px/1.65 var(--mono,\"IBM Plex Mono\",monospace);letter-spacing:.07em}.ds-project h3{margin:0;font:500 clamp(23px,2.3vw,32px)/1.25 var(--display,\"Space Grotesk\",sans-serif);letter-spacing:-.03em}.ds-project p{margin:24px 0 0;color:var(--muted,#414a40);font:400 15px/1.7 var(--sans,Manrope,sans-serif)}.ds-project:hover{transform:translateY(-2px)}.ds-project:focus-visible{outline:2px solid var(--signal,#414a40);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-project{transition:none}.ds-project:hover{transform:none}}"
+    },
+    {
+      "name": "Construction replay control",
+      "kind": "button",
+      "description": "Explicit replay or skip control, separate from primary navigation and reading content.",
+      "html": "<button class=\"ds-replay\">Replay intro</button>",
+      "css": ".ds-replay{min-height:44px;padding:10px 14px;border:1px solid var(--line,#b8b4a8);border-radius:4px;background:var(--paper,#f5f2eb);color:var(--ink,#262822);font:400 11px/1.6 var(--mono,\"IBM Plex Mono\",monospace);cursor:pointer}.ds-replay:hover{border-color:var(--ink,#262822)}.ds-replay:focus-visible{outline:2px solid var(--signal,#414a40);outline-offset:5px}.ds-replay:disabled{display:none}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Human-Centered Technical Editorial",
+    "overview": "JERIQON is the studio brand; Jerico Ibalin is the professional identity. The implemented world combines geometric headings and comfortable reading text with the visual precision of a working drawing. Architectural rules, measurement overlays, the modular JQ mark and a restrained grid belong to this identity; they are user-pinned devices, not generic decoration to remove.\n\nThe page reads as an editorial portfolio with open project presentations, aligned edges and continuous sections sized by their content. Existing portrait artwork and actual project images provide the evidence. The JQ mark remains provisional, and this record does not imply final logo approval, production deployment or accessibility certification.",
+    "keyCharacteristics": [
+      "Solid geometric headings, readable body copy and small technical annotation.",
+      "Ivory and charcoal surfaces with graphite, sand, olive and selective lime.",
+      "Open editorial rows, thin rules and restrained geometric controls.",
+      "Construction of the actual homepage, with usable actions and an immediate skip."
+    ],
+    "rules": [
+      {
+        "name": "The Theme Role Rule",
+        "body": "Use semantic CSS properties for public surfaces and controls so the same component follows both themes; preserve the deliberately inverse contact and footer.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reading Role Rule",
+        "body": "Keep Manrope for public reading and actions, Space Grotesk for solid headings, and IBM Plex Mono for short technical context. The ATS résumé and print document retain their independent Arial/Helvetica typesetting.",
+        "section": "typography"
+      },
+      {
+        "name": "The Continuous Section Rule",
+        "body": "Let real content determine section height. Preserve deliberate architectural rules and the 48px hero grid; do not force every section into one screen or remove native measurement geometry to satisfy rigid automation.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Use tonal grounds and structural strokes for default depth; keep movement brief and attached to an actual interaction.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve architectural rules, the real measurement grid and the provisional JQ geometry.",
+      "Do use semantic theme roles and keep contact/footer deliberately inverse.",
+      "Do let sections grow with real content and keep mobile actions before the portrait.",
+      "Do retain existing project assets, honest evidence and the separate Arial résumé document.",
+      "Do preserve keyboard focus, skip, reduced-motion and persistent preference behavior."
+    ],
+    "donts": [
+      "Don't promote the provisional JQ mark into an approved final logo.",
+      "Don't invent portfolio outcomes, substitute stock proof or imply production conformance.",
+      "Don't turn compact technical annotations into a general small-body-text rule.",
+      "Don't add generic card shadows or force content into viewport-height sections."
+    ]
+  }
+}

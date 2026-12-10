@@ -1,0 +1,185 @@
+{
+  "at": "2026-12-10T19:35:03.819Z",
+  "base": "http://127.0.0.1:3100",
+  "projectSlugs": [
+    "digital-wedding-invitations",
+    "project-monitoring-system",
+    "wedding-website-monitoring",
+    "inventory-reconciliation-control",
+    "attendance-store-opening-automation",
+    "shotify-music-app",
+    "violet-evergarden-flower-store"
+  ],
+  "categories": {
+    "Websites": 1,
+    "Google Sheets Automation": 4,
+    "UI/UX": 2
+  },
+  "experience": 2,
+  "competencies": 4,
+  "resumeExperience": 2,
+  "education": 1,
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "contentChecks": 12
+    },
+    {
+      "path": "/projects/digital-wedding-invitations",
+      "status": 200,
+      "contentChecks": 7
+    },
+    {
+      "path": "/porf-image/wedding.png",
+      "status": 200
+    },
+    {
+      "path": "/projects/project-monitoring-system",
+      "status": 200,
+      "contentChecks": 7
+    },
+    {
+      "path": "/projects/google-sheets-automation-dashboard.png",
+      "status": 200
+    },
+    {
+      "path": "/projects/wedding-website-monitoring",
+      "status": 200,
+      "contentChecks": 7
+    },
+    {
+      "path": "/projects/google-sheets-wedding-monitoring.png",
+      "status": 200
+    },
+    {
+      "path": "/projects/inventory-reconciliation-control",
+      "status": 200,
+      "contentChecks": 7
+    },
+    {
+      "path": "/projects/google-sheets-inventory-reconciliation.png",
+      "status": 200
+    },
+    {
+      "path": "/projects/attendance-store-opening-automation",
+      "status": 200,
+      "contentChecks": 7
+    },
+    {
+      "path": "/projects/google-sheets-attendance-automation.png",
+      "status": 200
+    },
+    {
+      "path": "/projects/shotify-music-app",
+      "status": 200,
+      "contentChecks": 7
+    },
+    {
+      "path": "/projects/shotify-music-app.png",
+      "status": 200
+    },
+    {
+      "path": "/projects/violet-evergarden-flower-store",
+      "status": 200,
+      "contentChecks": 7
+    },
+    {
+      "path": "/projects/violet-evergarden-flower-app.png",
+      "status": 200
+    },
+    {
+      "path": "/resume",
+      "status": 200,
+      "contentChecks": 8
+    },
+    {
+      "path": "/Jerico-Ibalin-Resume.pdf",
+      "status": 200,
+      "bytes": 120418,
+      "sha256": "9a27ed5234f6c613ad9039fd65f56c71a1106b1b8c09de92436ad368e87f2a6e"
+    },
+    {
+      "path": "/projects/unknown-audit-slug",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "path": "/portfolio",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "path": "/dashboard",
+      "status": 404,
+      "expected": 404
+    }
+  ],
+  "files": [
+    {
+      "path": "data/portfolio.ts",
+      "bytes": 18304,
+      "sha256": "1cc9b00420186898991df35337d9b9c7430dd1c39fbd5b2d6ef8cd899e86c906"
+    },
+    {
+      "path": "app/resume/page.tsx",
+      "bytes": 6504,
+      "sha256": "6da8d8df4ee4a783bb757be0475b1bbe0afb89daba2510b333110f1a0ce07d2b"
+    },
+    {
+      "path": "app/projects/[slug]/page.tsx",
+      "bytes": 4045,
+      "sha256": "8424ddd4bb1352c43eccdd8d036a7a7b11e7166ba5065e99ca5737579277ff90"
+    },
+    {
+      "path": "components/build-intro/build-intro-timeline.ts",
+      "bytes": 3127,
+      "sha256": "339c1958b04c61b9ee0e8f5600df924278f201e0116661c15112b9ad5e4aa13d"
+    },
+    {
+      "path": "components/construction/construction-timeline.ts",
+      "bytes": 13480,
+      "sha256": "d7eb007b2b8a4dae4a2eb4c9ce03fda7e37ba630b147a0680ae129de156f4517"
+    },
+    {
+      "path": "public/Jerico-Ibalin-Resume.pdf",
+      "bytes": 120418,
+      "sha256": "9a27ed5234f6c613ad9039fd65f56c71a1106b1b8c09de92436ad368e87f2a6e"
+    },
+    {
+      "path": "public/porf-image/wedding.png",
+      "bytes": 1956075,
+      "sha256": "5a13529d7c37155c5eadffb9b5016d0641933fb7305848c9731e157c9f54a35b"
+    },
+    {
+      "path": "public/projects/google-sheets-automation-dashboard.png",
+      "bytes": 157945,
+      "sha256": "9f4c80e5991b3a2ffc99a2a41f175f9082b7bb9b2aed8cb9eb7552c6fb88223b"
+    },
+    {
+      "path": "public/projects/google-sheets-wedding-monitoring.png",
+      "bytes": 148337,
+      "sha256": "a875d0b555c67e7e20b0a6f41438b5f69815533ad0944cb18fcb77c9f1f27daf"
+    },
+    {
+      "path": "public/projects/google-sheets-inventory-reconciliation.png",
+      "bytes": 160997,
+      "sha256": "784943746b1d95d96f4c5d1eeb1d8af02055c0c3a12c14a65fca9182445c3502"
+    },
+    {
+      "path": "public/projects/google-sheets-attendance-automation.png",
+      "bytes": 1805015,
+      "sha256": "32f4e6ab6283f9ed1d1ab621613f3f300b86b27ee5a429c17df12344baabc29a"
+    },
+    {
+      "path": "public/projects/shotify-music-app.png",
+      "bytes": 1815372,
+      "sha256": "03a2b1e1a2b06bfc18297fc4fb39d090e11247e7dd117bae4ee646039a821595"
+    },
+    {
+      "path": "public/projects/violet-evergarden-flower-app.png",
+      "bytes": 1992126,
+      "sha256": "e15ed6267fa48ede31f3730ed2154da9b9c51d48b36ea61795fc1599d2ab06dd"
+    }
+  ]
+}

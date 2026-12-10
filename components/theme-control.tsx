@@ -28,7 +28,7 @@ export function ThemeControl() {
     document.documentElement.dataset.themePreference = nextPreference;
     document.documentElement.style.colorScheme = nextPreference;
     document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
-      meta.setAttribute("content", nextPreference === "dark" ? "#0b0b0b" : "#f5f2eb");
+      meta.setAttribute("content", nextPreference === "dark" ? "#262822" : "#f5f2eb");
     });
   };
 

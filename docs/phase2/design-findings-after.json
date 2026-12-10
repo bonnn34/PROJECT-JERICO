@@ -1,0 +1,1556 @@
+{
+ "start": "2026-12-10T19:28:00.546Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-10T19:35:34.469Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 64,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-10T20:04:16.776Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-10T20:06:41.116Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 63,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-10T20:07:43.376Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 63,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-10T20:10:34.380Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 39,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://localhost:3100/",
+  "root": null,
+  "kind": "service",
+  "category": "Web development, UI design and workflow automation",
+  "primary": "View projects",
+  "rounds": 3,
+  "start": "2026-12-10T19:28:00.546Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "50fdc6d5413dd47b:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "50fdc6d5413dd47b",
+ "page": "http://localhost:3100/",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "section#about \"Designing with intent. Building for use.\"",
+    "msg": "pictures, effects and mocks cover 6% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#about \"Designing with intent. Building for use.\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#expertise \"What I bring.\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#expertise \"What I bring.\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#experience \"Work & context.\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#experience \"Work & context.\""
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "(one screen)",
+    "msg": "3 button styles on one screen: soft, outline #262822 (\"View résumé\"); pill, outline #b8b4a8 (\"RESUME\"); soft, fill #262822, outline #262822 (\"View projects\"); the odd one out: \"View projects\"",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(one screen)"
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "(the page)",
+    "msg": "5 button styles on the page: pill, outline #b8b4a8 x1 (\"RESUME\"); soft, fill #262822, outline #262822 x1 (\"View projects\"); soft, outline #262822 x2 (\"View résumé\"); soft, fill #ddf99b, outline #ddf99b x1 (\"Start a conversation\"); soft, outline #b8b4a8 x2 (\"Replay opening · 5s\")",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "copy-headline",
+    "where": "h1#hero-title \"JERIQON\"",
+    "msg": "\"JERIQON\" does not name what is sold (web development, ui design and workflow automation, web, development, from flags); only the line under it does",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headline"
+    ],
+    "wheres": [
+     "h1#hero-title \"JERIQON\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#work-heading \"Selected work.\"",
+    "msg": "\"Selected work.\" names no product, part, place or section (9 headings like it; at most one brand line per page) (and 8 more like it: \"Odoo Operations Control \", \"Inventory Reconciliation\", \"Shotify Music App\", \"What I bring.\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "h2#work-heading \"Selected work.\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.shell.experience-layout > div.experience-list > div.experience-statement > p \"CONTINUOUSLY LEARNING, BUILDING & REFINI\"",
+    "msg": "left edge at 674px, 14px off a common edge of its section at 688px (6 elements, like p:nth-of-type(2))",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.shell.experience-layout > div.experience-list > div.experience-statement > p \"CONTINUOUSLY LEARNING, BUILDING & REFINI\""
+    ]
+   },
+   {
+    "check": "photo-upscale",
+    "where": "div.hero-identity-block > div.measurement-host.portrait-measurement-host > div.hero-media > img \"img: Illustrated portrait of Jerico Ibal\"",
+    "msg": "image: 604x293 shown at 515x490, blown up 1.67x",
+    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "photo-upscale"
+    ],
+    "wheres": [
+     "div.hero-identity-block > div.measurement-host.portrait-measurement-host > div.hero-media > img \"img: Illustrated portrait of Jerico Ibal\""
+    ]
+   },
+   {
+    "check": "section-tile",
+    "where": "section#expertise \"What I bring.\"",
+    "msg": "the section is 926px tall (1.03 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 5316px) shows 26px of it and 715px of the next section, its heading \"Work & context.\" on screen",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-tile"
+    ],
+    "wheres": [
+     "section#expertise \"What I bring.\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "section.hero.shell:nth-of-type(1) > div.hero-role-block:nth-of-type(1) > div.hero-actions:nth-of-type(1) > a.button.button-dark:nth-of-type(1) \"View projects\"",
+    "msg": "Tab stop 11, a \"View projects\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "section.hero.shell:nth-of-type(1) > div.hero-role-block:nth-of-type(1) > div.hero-actions:nth-of-type(1) > a.button.button-dark:nth-of-type(1) \"View projects\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "section.hero.shell:nth-of-type(1) > div.hero-role-block:nth-of-type(1) > div.hero-actions:nth-of-type(1) > a.button.button-outline:nth-of-type(2) \"View résumé\"",
+    "msg": "Tab stop 12, a \"View résumé\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "section.hero.shell:nth-of-type(1) > div.hero-role-block:nth-of-type(1) > div.hero-actions:nth-of-type(1) > a.button.button-outline:nth-of-type(2) \"View résumé\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.shell > div.project-gallery:nth-of-type(2) > div.project-filters:nth-of-type(1) > button.filter-button.active:nth-of-type(1) \"All07\"",
+    "msg": "Tab stop 16, button \"All07\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.shell > div.project-gallery:nth-of-type(2) > div.project-filters:nth-of-type(1) > button.filter-button.active:nth-of-type(1) \"All07\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.shell > div.project-gallery:nth-of-type(2) > div.projects-grid:nth-of-type(2) > a.project-card:nth-of-type(2) \"Google Sheets automation and dashboard s\"",
+    "msg": "Tab stop 21, a \"Google Sheets automation and dashboard showcase wi\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.shell > div.project-gallery:nth-of-type(2) > div.projects-grid:nth-of-type(2) > a.project-card:nth-of-type(2) \"Google Sheets automation and dashboard s\""
+    ]
+   },
+   {
+    "check": "hero-enter",
+    "where": "main#main-content > section.hero.shell",
+    "msg": "the hero does not enter on load: no data-enter on the hero and no head line setting html.m-enter (motion.md, The hero's entrance)",
+    "fix": "put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-enter"
+    ],
+    "wheres": [
+     "main#main-content > section.hero.shell"
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#main-content > section.hero.shell > div.hero-bottom-rail > a \"Explore the work\"",
+    "msg": "\"Explore the work\" ends at 887px, below the hero's content line at 876px (the 900px screen less 24px) (SR-1)",
+    "fix": "keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#main-content > section.hero.shell > div.hero-bottom-rail > a \"Explore the work\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#work \"Selected work.07 PROJECTSWEB EXPERIENCES\"",
+    "msg": "the section is 2573px tall (2.9 screens), 773px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#work \"Selected work.07 PROJECTSWEB EXPERIENCES\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "div#top > footer.site-footer \"JERIQONDesigned & Developed by Jerico Ib\"",
+    "msg": "the section is 211px tall (0.2 screens), 689px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "div#top > footer.site-footer \"JERIQONDesigned & Developed by Jerico Ib\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#contact \"GET IN TOUCHHAVE A PROJECT OR AN IDEA?Le\"",
+    "msg": "the section is 699px tall (0.8 screens), 201px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"Work &context.Hands-on s\", \"Designing with intent.Bu\", \"What I bring.A practical\") (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#contact \"GET IN TOUCHHAVE A PROJECT OR AN IDEA?Le\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#about \"Designing with intent.Building for use.V\"",
+    "msg": "the section starts at 3473px, 127px above the screen grid (4 x 900px): sections start on whole screens (and 3 more like it: \"What I bring.A practical\", \"JERIQONIndependent desig\", \"Work &context.Hands-on s\") (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#about \"Designing with intent.Building for use.V\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "section#work > div.shell > div.project-gallery > div.project-filters \"All07Websites01Google Sheets Automation0\"",
+    "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "section#work > div.shell > div.project-gallery > div.project-filters \"All07Websites01Google Sheets Automation0\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "div.shell > div.project-gallery > div.projects-grid > a.project-card.project-card-wide \"PROJECT / 00101 / WebsitesDigital Weddin\"",
+    "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "div.shell > div.project-gallery > div.projects-grid > a.project-card.project-card-wide \"PROJECT / 00101 / WebsitesDigital Weddin\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "section#expertise > div.shell > div.expertise-list \"01Web & front-endResponsive websites and\"",
+    "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (and 2 more like it: \"GET IN TOUCHHAVE A PROJE\", \"Good projects start with\") (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "section#expertise > div.shell > div.expertise-list \"01Web & front-endResponsive websites and\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#contact \"GET IN TOUCHHAVE A PROJECT OR AN IDEA?Le\"",
+    "msg": "the screen at scroll 5400px (stride 6) shows 243px of section 6 and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#contact \"GET IN TOUCHHAVE A PROJECT OR AN IDEA?Le\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div#top > footer.site-footer \"JERIQONDesigned & Developed by Jerico Ib\"",
+    "msg": "the screen at scroll 6057px (the top of section 6) shows 201px of section 7 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div#top > footer.site-footer \"JERIQONDesigned & Developed by Jerico Ib\""
+    ]
+   },
+   {
+    "check": "one-heading",
+    "where": "h2#work-heading \"Selected work.\"",
+    "msg": "headings of two sections show whole on one screen at 4 of 124 scroll positions (3.2%; at scroll 200, 250, 300, 350px), here with \"Creative by design.Intelligent b\": at most 3% on a desktop (SR-5)",
+    "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-heading"
+    ],
+    "wheres": [
+     "h2#work-heading \"Selected work.\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "a.skip-link \"Skip to content\"",
+    "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "a.skip-link \"Skip to content\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div:nth-of-type(2) \"JERIQONWorkAboutCapabilitiesExperienceCo\"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div:nth-of-type(2) \"JERIQONWorkAboutCapabilitiesExperienceCo\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main-content > section.hero.shell \"JERIQONIndependent design & digital stud\"",
+    "msg": "the section needs exactly one in-flow child .wrap (it has 3 in-flow children, 0 .wrap) (and 6 more like it: \"Selected work.07 PROJECT\", \"Designing with intent.Bu\", \"What I bring.A practical\") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main-content > section.hero.shell \"JERIQONIndependent design & digital stud\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section.hero.shell > div.hero-identity-block > div.hero-person > span:nth-of-type(1) \"Jerico Ibalin\"",
+    "msg": "2 text blocks start on a left line at x 843, 763px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"01 / 03\") (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section.hero.shell > div.hero-identity-block > div.hero-person > span:nth-of-type(1) \"Jerico Ibalin\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.shell.about-layout > div.about-details > div.about-copy > p.about-lead \"I'm Jerico, a developer and digital crea\"",
+    "msg": "3 text blocks start on a left line at x 640, 560px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"My background in technical suppo\", \"I enjoy turning complex informat\") (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.shell.about-layout > div.about-details > div.about-copy > p.about-lead \"I'm Jerico, a developer and digital crea\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.expertise-list > article.expertise-item:nth-of-type(1) > div.expertise-main > p \"Responsive websites and clear user-facin\"",
+    "msg": "4 text blocks start on a left line at x 152, 72px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Translating ideas into organized\", \"Practical tracking tools and eve\", \"Helping people, systems, and equ\") (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.expertise-list > article.expertise-item:nth-of-type(1) > div.expertise-main > p \"Responsive websites and clear user-facin\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section#work > div.shell > div.project-gallery > div.projects-grid \"PROJECT / 00101 / WebsitesDigital Weddin\"",
+    "msg": "a row of 2 items: its items are 443/483px tall, not one height (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section#work > div.shell > div.project-gallery > div.projects-grid \"PROJECT / 00101 / WebsitesDigital Weddin\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#about > div.shell.about-layout \"Designing with intent.Building for use.V\"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 640, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#about > div.shell.about-layout \"Designing with intent.Building for use.V\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#experience > div.shell.experience-layout \"Work &context.Hands-on support experienc\"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 640, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#experience > div.shell.experience-layout \"Work &context.Hands-on support experienc\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "section#contact \"Let's build something useful.\"",
+    "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "section#contact \"Let's build something useful.\""
+    ]
+   },
+   {
+    "check": "menu-toggle",
+    "where": "div.shell.header-inner > div.header-utilities > div.theme-control > button.theme-toggle \"Switch to dark mode\"",
+    "msg": "the menu button (\"Switch to dark mode\") has no aria-expanded: a screen reader cannot tell the menu is open or shut",
+    "fix": "use the starter's button: <button class=\"nav__toggle\" type=\"button\" aria-expanded=\"false\" aria-label=\"Menu\">; system.js flips it",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "menu-toggle"
+    ],
+    "wheres": [
+     "div.shell.header-inner > div.header-utilities > div.theme-control > button.theme-toggle \"Switch to dark mode\""
+    ]
+   },
+   {
+    "check": "container",
+    "where": "page",
+    "msg": "no .wrap",
+    "fix": "put the content in one .wrap",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "container"
+    ],
+    "wheres": [
+     "page"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "flush",
+    "where": "main#main-content > section.hero.shell > div.hero-bottom-rail > span:nth-of-type(1) \"BUILT WITH PURPOSE\"",
+    "msg": "its last line sits 29px above the lower edge of section.hero.shell, where the ground changes to section#work",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headline",
+    "where": "h1#hero-title \"JERIQON\"",
+    "msg": "the h1 has 1 word (2 to 8 read at a glance)",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.site-header > div.shell.header-inner > div.header-utilities > a.header-resume \"RESUME\"",
+    "msg": "\"RESUME\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Skip animation\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "header.site-header > div.shell.header-inner > div.header-utilities > a.header-resume \"RESUME\"",
+    "msg": "2 labels for one target /resume: \"RESUME\", \"View résumé\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"View projects\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "h2#contact-heading \"Let's build something useful.\"",
+    "msg": "h2 headings in 2 sizes, 68px (\"Selected work.\") to 80px (x1.18)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#main-content > section.hero.shell / section#work",
+    "msg": "136px between these sections, -38% against the median 221px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#experience / section#contact",
+    "msg": "uneven space at the edge of a band: 136px outside its edge, 64px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "div#top > header.site-header",
+    "msg": "the nav's links and actions use 2 type families (body, mono)",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "h2#about-heading \"Designing with intent. Building for use.\"",
+    "msg": "a section heading of 6 words on 4 lines at 68px: a paragraph set in display type",
+    "fix": "cut the heading to one short line (2 to 12 words) and move the rest into the text under it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "div.projects-grid > a.project-card.project-card-wide > div.project-visual.blueprint-host > img \"image\"",
+    "msg": "the photograph image is shown 8 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "footer.site-footer > div.shell.footer-main > div.footer-brand-group > a.footer-brand \"JERIQON\"",
+    "msg": "a 147x40px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "section#about > div.shell.about-layout > div.about-statement > a.pill-link \"View résumé\"",
+    "msg": "on the phone 3 buttons run the full width of their column, but 3 keep their own width, like \"View résumé\" is 159px of 350px: one action in two sizes",
+    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#expertise \"What I bring.\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "h2#work-heading \"Selected work.\"",
+    "msg": "the section's heading starts at 131px, 111px off the page margin (20px), and no other section starts there",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "h2#expertise-heading \"What I bring.\"",
+    "msg": "the section's heading starts at 167px, 147px off the page margin (20px), and no other section starts there",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#expertise / section#experience",
+    "msg": "168px between these sections, +25% against the median 134px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "div:nth-of-type(2) > div.build-controls > button.build-control-button \"Replay opening · 5s\"",
+    "msg": "stands 284px down from the nearest text of its block (\"INDEPENDENT PORTFOLIO DESIGN /\") (and 1 more like it: \"Full construction replay\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-numbered",
+    "msg": "8 step numbers",
+    "fix": "number only steps that happen in order (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   },
+   {
+    "check": "copy-footer-signoff",
+    "msg": "a sign-off line in the footer",
+    "fix": "the footer holds facts: the brand, the year, Privacy, Terms, the credits line (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x2: \"Designed & Developed ...\", \"BUILT WITH PURPOSE / ...\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 118,
+   "layout": 13
+  }
+ },
+ "open": [
+  {
+   "check": "no-visual",
+   "where": "section#about \"Designing with intent. Building for use.\"",
+   "msg": "pictures, effects and mocks cover 6% of this section; a feature section needs a visual (about 25% or more)",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#about \"Designing with intent. Building for use.\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#expertise \"What I bring.\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#expertise \"What I bring.\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#experience \"Work & context.\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#experience \"Work & context.\""
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(one screen)",
+   "msg": "3 button styles on one screen: soft, outline #262822 (\"View résumé\"); pill, outline #b8b4a8 (\"RESUME\"); soft, fill #262822, outline #262822 (\"View projects\"); the odd one out: \"View projects\"",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(one screen)"
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(the page)",
+   "msg": "5 button styles on the page: pill, outline #b8b4a8 x1 (\"RESUME\"); soft, fill #262822, outline #262822 x1 (\"View projects\"); soft, outline #262822 x2 (\"View résumé\"); soft, fill #ddf99b, outline #ddf99b x1 (\"Start a conversation\"); soft, outline #b8b4a8 x2 (\"Replay opening · 5s\")",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "copy-headline",
+   "where": "h1#hero-title \"JERIQON\"",
+   "msg": "\"JERIQON\" does not name what is sold (web development, ui design and workflow automation, web, development, from flags); only the line under it does",
+   "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headline"
+   ],
+   "wheres": [
+    "h1#hero-title \"JERIQON\""
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "h2#work-heading \"Selected work.\"",
+   "msg": "\"Selected work.\" names no product, part, place or section (9 headings like it; at most one brand line per page) (and 8 more like it: \"Odoo Operations Control \", \"Inventory Reconciliation\", \"Shotify Music App\", \"What I bring.\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "h2#work-heading \"Selected work.\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div.shell.experience-layout > div.experience-list > div.experience-statement > p \"CONTINUOUSLY LEARNING, BUILDING & REFINI\"",
+   "msg": "left edge at 674px, 14px off a common edge of its section at 688px (6 elements, like p:nth-of-type(2))",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.shell.experience-layout > div.experience-list > div.experience-statement > p \"CONTINUOUSLY LEARNING, BUILDING & REFINI\""
+   ]
+  },
+  {
+   "check": "photo-upscale",
+   "where": "div.hero-identity-block > div.measurement-host.portrait-measurement-host > div.hero-media > img \"img: Illustrated portrait of Jerico Ibal\"",
+   "msg": "image: 604x293 shown at 515x490, blown up 1.67x",
+   "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "photo-upscale"
+   ],
+   "wheres": [
+    "div.hero-identity-block > div.measurement-host.portrait-measurement-host > div.hero-media > img \"img: Illustrated portrait of Jerico Ibal\""
+   ]
+  },
+  {
+   "check": "section-tile",
+   "where": "section#expertise \"What I bring.\"",
+   "msg": "the section is 926px tall (1.03 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 5316px) shows 26px of it and 715px of the next section, its heading \"Work & context.\" on screen",
+   "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-tile"
+   ],
+   "wheres": [
+    "section#expertise \"What I bring.\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "section.hero.shell:nth-of-type(1) > div.hero-role-block:nth-of-type(1) > div.hero-actions:nth-of-type(1) > a.button.button-dark:nth-of-type(1) \"View projects\"",
+   "msg": "Tab stop 11, a \"View projects\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "section.hero.shell:nth-of-type(1) > div.hero-role-block:nth-of-type(1) > div.hero-actions:nth-of-type(1) > a.button.button-dark:nth-of-type(1) \"View projects\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "section.hero.shell:nth-of-type(1) > div.hero-role-block:nth-of-type(1) > div.hero-actions:nth-of-type(1) > a.button.button-outline:nth-of-type(2) \"View résumé\"",
+   "msg": "Tab stop 12, a \"View résumé\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "section.hero.shell:nth-of-type(1) > div.hero-role-block:nth-of-type(1) > div.hero-actions:nth-of-type(1) > a.button.button-outline:nth-of-type(2) \"View résumé\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.shell > div.project-gallery:nth-of-type(2) > div.project-filters:nth-of-type(1) > button.filter-button.active:nth-of-type(1) \"All07\"",
+   "msg": "Tab stop 16, button \"All07\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.shell > div.project-gallery:nth-of-type(2) > div.project-filters:nth-of-type(1) > button.filter-button.active:nth-of-type(1) \"All07\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.shell > div.project-gallery:nth-of-type(2) > div.projects-grid:nth-of-type(2) > a.project-card:nth-of-type(2) \"Google Sheets automation and dashboard s\"",
+   "msg": "Tab stop 21, a \"Google Sheets automation and dashboard showcase wi\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.shell > div.project-gallery:nth-of-type(2) > div.projects-grid:nth-of-type(2) > a.project-card:nth-of-type(2) \"Google Sheets automation and dashboard s\""
+   ]
+  },
+  {
+   "check": "hero-enter",
+   "where": "main#main-content > section.hero.shell",
+   "msg": "the hero does not enter on load: no data-enter on the hero and no head line setting html.m-enter (motion.md, The hero's entrance)",
+   "fix": "put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-enter"
+   ],
+   "wheres": [
+    "main#main-content > section.hero.shell"
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#main-content > section.hero.shell > div.hero-bottom-rail > a \"Explore the work\"",
+   "msg": "\"Explore the work\" ends at 887px, below the hero's content line at 876px (the 900px screen less 24px) (SR-1)",
+   "fix": "keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#main-content > section.hero.shell > div.hero-bottom-rail > a \"Explore the work\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#work \"Selected work.07 PROJECTSWEB EXPERIENCES\"",
+   "msg": "the section is 2573px tall (2.9 screens), 773px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#work \"Selected work.07 PROJECTSWEB EXPERIENCES\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "div#top > footer.site-footer \"JERIQONDesigned & Developed by Jerico Ib\"",
+   "msg": "the section is 211px tall (0.2 screens), 689px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "div#top > footer.site-footer \"JERIQONDesigned & Developed by Jerico Ib\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#contact \"GET IN TOUCHHAVE A PROJECT OR AN IDEA?Le\"",
+   "msg": "the section is 699px tall (0.8 screens), 201px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"Work &context.Hands-on s\", \"Designing with intent.Bu\", \"What I bring.A practical\") (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#contact \"GET IN TOUCHHAVE A PROJECT OR AN IDEA?Le\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#about \"Designing with intent.Building for use.V\"",
+   "msg": "the section starts at 3473px, 127px above the screen grid (4 x 900px): sections start on whole screens (and 3 more like it: \"What I bring.A practical\", \"JERIQONIndependent desig\", \"Work &context.Hands-on s\") (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#about \"Designing with intent.Building for use.V\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "section#work > div.shell > div.project-gallery > div.project-filters \"All07Websites01Google Sheets Automation0\"",
+   "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+   "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "section#work > div.shell > div.project-gallery > div.project-filters \"All07Websites01Google Sheets Automation0\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "div.shell > div.project-gallery > div.projects-grid > a.project-card.project-card-wide \"PROJECT / 00101 / WebsitesDigital Weddin\"",
+   "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+   "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "div.shell > div.project-gallery > div.projects-grid > a.project-card.project-card-wide \"PROJECT / 00101 / WebsitesDigital Weddin\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "section#expertise > div.shell > div.expertise-list \"01Web & front-endResponsive websites and\"",
+   "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (and 2 more like it: \"GET IN TOUCHHAVE A PROJE\", \"Good projects start with\") (SR-3)",
+   "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "section#expertise > div.shell > div.expertise-list \"01Web & front-endResponsive websites and\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#contact \"GET IN TOUCHHAVE A PROJECT OR AN IDEA?Le\"",
+   "msg": "the screen at scroll 5400px (stride 6) shows 243px of section 6 and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#contact \"GET IN TOUCHHAVE A PROJECT OR AN IDEA?Le\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div#top > footer.site-footer \"JERIQONDesigned & Developed by Jerico Ib\"",
+   "msg": "the screen at scroll 6057px (the top of section 6) shows 201px of section 7 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div#top > footer.site-footer \"JERIQONDesigned & Developed by Jerico Ib\""
+   ]
+  },
+  {
+   "check": "one-heading",
+   "where": "h2#work-heading \"Selected work.\"",
+   "msg": "headings of two sections show whole on one screen at 4 of 124 scroll positions (3.2%; at scroll 200, 250, 300, 350px), here with \"Creative by design.Intelligent b\": at most 3% on a desktop (SR-5)",
+   "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-heading"
+   ],
+   "wheres": [
+    "h2#work-heading \"Selected work.\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "a.skip-link \"Skip to content\"",
+   "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "a.skip-link \"Skip to content\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div:nth-of-type(2) \"JERIQONWorkAboutCapabilitiesExperienceCo\"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div:nth-of-type(2) \"JERIQONWorkAboutCapabilitiesExperienceCo\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main-content > section.hero.shell \"JERIQONIndependent design & digital stud\"",
+   "msg": "the section needs exactly one in-flow child .wrap (it has 3 in-flow children, 0 .wrap) (and 6 more like it: \"Selected work.07 PROJECT\", \"Designing with intent.Bu\", \"What I bring.A practical\") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main-content > section.hero.shell \"JERIQONIndependent design & digital stud\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section.hero.shell > div.hero-identity-block > div.hero-person > span:nth-of-type(1) \"Jerico Ibalin\"",
+   "msg": "2 text blocks start on a left line at x 843, 763px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"01 / 03\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section.hero.shell > div.hero-identity-block > div.hero-person > span:nth-of-type(1) \"Jerico Ibalin\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.shell.about-layout > div.about-details > div.about-copy > p.about-lead \"I'm Jerico, a developer and digital crea\"",
+   "msg": "3 text blocks start on a left line at x 640, 560px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"My background in technical suppo\", \"I enjoy turning complex informat\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.shell.about-layout > div.about-details > div.about-copy > p.about-lead \"I'm Jerico, a developer and digital crea\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.expertise-list > article.expertise-item:nth-of-type(1) > div.expertise-main > p \"Responsive websites and clear user-facin\"",
+   "msg": "4 text blocks start on a left line at x 152, 72px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Translating ideas into organized\", \"Practical tracking tools and eve\", \"Helping people, systems, and equ\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.expertise-list > article.expertise-item:nth-of-type(1) > div.expertise-main > p \"Responsive websites and clear user-facin\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "section#work > div.shell > div.project-gallery > div.projects-grid \"PROJECT / 00101 / WebsitesDigital Weddin\"",
+   "msg": "a row of 2 items: its items are 443/483px tall, not one height (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section#work > div.shell > div.project-gallery > div.projects-grid \"PROJECT / 00101 / WebsitesDigital Weddin\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#about > div.shell.about-layout \"Designing with intent.Building for use.V\"",
+   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 640, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
+   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#about > div.shell.about-layout \"Designing with intent.Building for use.V\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#experience > div.shell.experience-layout \"Work &context.Hands-on support experienc\"",
+   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 640, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
+   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#experience > div.shell.experience-layout \"Work &context.Hands-on support experienc\""
+   ]
+  },
+  {
+   "check": "text-only",
+   "where": "section#contact \"Let's build something useful.\"",
+   "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "section#contact \"Let's build something useful.\""
+   ]
+  },
+  {
+   "check": "menu-toggle",
+   "where": "div.shell.header-inner > div.header-utilities > div.theme-control > button.theme-toggle \"Switch to dark mode\"",
+   "msg": "the menu button (\"Switch to dark mode\") has no aria-expanded: a screen reader cannot tell the menu is open or shut",
+   "fix": "use the starter's button: <button class=\"nav__toggle\" type=\"button\" aria-expanded=\"false\" aria-label=\"Menu\">; system.js flips it",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "menu-toggle"
+   ],
+   "wheres": [
+    "div.shell.header-inner > div.header-utilities > div.theme-control > button.theme-toggle \"Switch to dark mode\""
+   ]
+  },
+  {
+   "check": "container",
+   "where": "page",
+   "msg": "no .wrap",
+   "fix": "put the content in one .wrap",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "container"
+   ],
+   "wheres": [
+    "page"
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 20,
+ "at": "2026-12-10T20:10:34.381Z",
+ "note": "the gate itself failed: spawn EPERM",
+ "openTold": true
+}

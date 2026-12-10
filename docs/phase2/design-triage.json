@@ -1,0 +1,1225 @@
+[
+  {
+    "id": 1,
+    "check": "assets",
+    "where": "(the page)",
+    "msg": "the script _vercel/insights/script.js did not load (404)",
+    "fix": "fix the path, or remove the reference",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "assets"
+    ],
+    "wheres": [
+      "(the page)"
+    ],
+    "classification": "False positive",
+    "decision": "Local Vercel endpoint is unavailable off Vercel; conditionally render the integration only in its hosting environment."
+  },
+  {
+    "id": 2,
+    "check": "nav",
+    "where": "(the first screen)",
+    "msg": "no nav bar across the top of the first screen (a header with the brand, the section links and the main action)",
+    "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+    "widths": [
+      1440,
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "nav"
+    ],
+    "wheres": [
+      "(the first screen)"
+    ],
+    "classification": "High priority",
+    "decision": "Add directly visible desktop links; preserve the full menu on every width."
+  },
+  {
+    "id": 3,
+    "check": "nav-covers",
+    "where": "div:nth-of-type(2) > div.build-controls \"Portfolio ready. REPLAY BUILD\"",
+    "msg": "sits on top of the text \"SELECTED WORK\" while the page scrolls: part of the line shows beside it",
+    "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+    "widths": [
+      1440,
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "nav-covers"
+    ],
+    "wheres": [
+      "div:nth-of-type(2) > div.build-controls \"Portfolio ready. REPLAY BUILD\""
+    ],
+    "classification": "High priority",
+    "decision": "Move replay into a normal-flow bottom rail. Fixed controls appear only during the finite animation."
+  },
+  {
+    "id": 4,
+    "check": "cut-text",
+    "where": "h1#hero-title > span:nth-of-type(1) > span:nth-of-type(1) \"C\"",
+    "msg": "cut 34px at the top by the overflow of div.hero-role-block > div.hero-title-system > div.measurement-host.hero-title-measurement-host > div.hero-title-viewport (and 7 more like it: \"R\", \"E\", \"A\", \"T\", ...)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+      1440,
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "cut-text"
+    ],
+    "wheres": [
+      "h1#hero-title > span:nth-of-type(1) > span:nth-of-type(1) \"C\""
+    ],
+    "classification": "High priority",
+    "decision": "Replace the clipped oversized identity viewport with a solid brand h1 and an unclipped identity switcher."
+  },
+  {
+    "id": 5,
+    "check": "cut-text",
+    "where": "h1#hero-title > span:nth-of-type(2) > span:nth-of-type(1) \"D\"",
+    "msg": "cut 32px at the bottom by the overflow of div.hero-role-block > div.hero-title-system > div.measurement-host.hero-title-measurement-host > div.hero-title-viewport (and 8 more like it: \"E\", \"V\", \"E\", \"L\", ...)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "cut-text"
+    ],
+    "wheres": [
+      "h1#hero-title > span:nth-of-type(2) > span:nth-of-type(1) \"D\""
+    ],
+    "classification": "High priority",
+    "decision": "Remove fixed text clipping and correct display line height and tracking."
+  },
+  {
+    "id": 6,
+    "check": "no-visual",
+    "where": "section#about \"DESIGNING WITH INTENT. BUILDING FOR USE.\"",
+    "msg": "pictures, effects and mocks cover 12% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "no-visual"
+    ],
+    "wheres": [
+      "section#about \"DESIGNING WITH INTENT. BUILDING FOR USE.\""
+    ],
+    "classification": "Intentional design decision",
+    "decision": "Profile is reading content with an interactive provisional mark. No arbitrary image-area quota."
+  },
+  {
+    "id": 7,
+    "check": "no-visual",
+    "where": "section#expertise \"WHAT I BRING.\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+      1440,
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "no-visual"
+    ],
+    "wheres": [
+      "section#expertise \"WHAT I BRING.\""
+    ],
+    "classification": "Intentional design decision",
+    "decision": "Capabilities are editorial rows of real skills, without invented decorative product UI."
+  },
+  {
+    "id": 8,
+    "check": "no-visual",
+    "where": "section#experience \"WORK & CONTEXT.\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+      1440,
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "no-visual"
+    ],
+    "wheres": [
+      "section#experience \"WORK & CONTEXT.\""
+    ],
+    "classification": "Intentional design decision",
+    "decision": "Experience is a readable chronology, without unrelated stock imagery."
+  },
+  {
+    "id": 9,
+    "check": "cta",
+    "where": "section#contact \"LET'S BUILD SOMETHING USEFUL.\"",
+    "msg": "the last section before the footer ends with no button",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+      1440,
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "cta"
+    ],
+    "wheres": [
+      "section#contact \"LET'S BUILD SOMETHING USEFUL.\""
+    ],
+    "classification": "High priority",
+    "decision": "Add a clearly labelled Start a conversation mail action, retaining the real email link."
+  },
+  {
+    "id": 10,
+    "check": "heading-scale",
+    "where": "h2#contact-heading \"LET'S BUILD SOMETHING USEFUL.\"",
+    "msg": "an h2 at 126.7px, as large as the h1 (112px) or larger",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "heading-scale"
+    ],
+    "wheres": [
+      "h2#contact-heading \"LET'S BUILD SOMETHING USEFUL.\""
+    ],
+    "classification": "Optional improvement",
+    "decision": "Reduce closing display scale and use one coherent heading system."
+  },
+  {
+    "id": 11,
+    "check": "text-contrast",
+    "where": "div.shell.about-layout > div.about-details > div.about-copy > p:nth-of-type(2) \"My background in technical support, data\"",
+    "msg": "body text in #6b6862 on #f5f2eb reads 4.97:1 (needs 7:1); 4 like it, like \"I enjoy turning comple\", \"Manage ERP inventory t\", \"Provided computer hard\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "text-contrast"
+    ],
+    "wheres": [
+      "div.shell.about-layout > div.about-details > div.about-copy > p:nth-of-type(2) \"My background in technical support, data\""
+    ],
+    "classification": "High priority",
+    "decision": "Use graphite on ivory for supporting reading text; increase body sizes and line height."
+  },
+  {
+    "id": 12,
+    "check": "text-contrast",
+    "where": "div.shell > div.expertise-list > article.expertise-item:nth-of-type(1) > span.expertise-number \"01\"",
+    "msg": "a caption, label or muted line in #908d87 on #f5f2eb reads 2.96:1 (needs 4.5:1); 6 like it, like \"Responsive websites an\", \"NEXT.JS / REACT\", \"HTML / CSS\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "text-contrast"
+    ],
+    "wheres": [
+      "div.shell > div.expertise-list > article.expertise-item:nth-of-type(1) > span.expertise-number \"01\""
+    ],
+    "classification": "False positive",
+    "decision": "The full-tour sample caught transitional opacity. Short mode leaves capabilities settled; final labels now use graphite."
+  },
+  {
+    "id": 13,
+    "check": "text-contrast",
+    "where": "div.shell > div.expertise-list > article.expertise-item:nth-of-type(2) > span.expertise-number \"02\"",
+    "msg": "a caption, label or muted line in #a29f99 on #f5f2eb reads 2.36:1 (needs 4.5:1); 6 like it, like \"Translating ideas into\", \"FIGMA\", \"UI/UX CONCEPTS\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "text-contrast"
+    ],
+    "wheres": [
+      "div.shell > div.expertise-list > article.expertise-item:nth-of-type(2) > span.expertise-number \"02\""
+    ],
+    "classification": "False positive",
+    "decision": "Another transitional sample of capability opacity; verify settled colors rather than changing brand to match it."
+  },
+  {
+    "id": 14,
+    "check": "text-contrast",
+    "where": "div.shell > div.expertise-list > article.expertise-item:nth-of-type(3) > span.expertise-number \"03\"",
+    "msg": "a caption, label or muted line in #b6b3ac on #f5f2eb reads 1.88:1 (needs 4.5:1); 6 like it, like \"Practical tracking too\", \"GOOGLE SHEETS\", \"FORMS & APPS SCRIPT\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "text-contrast"
+    ],
+    "wheres": [
+      "div.shell > div.expertise-list > article.expertise-item:nth-of-type(3) > span.expertise-number \"03\""
+    ],
+    "classification": "False positive",
+    "decision": "Another transitional sample; remove non-hero hiding from the default experience."
+  },
+  {
+    "id": 15,
+    "check": "text-contrast",
+    "where": "div.shell.experience-layout > div.experience-list > div.experience-statement > span \"ONGOING\"",
+    "msg": "a caption, label or muted line in #159b68 on #f5f2eb reads 3.17:1 (needs 4.5:1)",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "text-contrast"
+    ],
+    "wheres": [
+      "div.shell.experience-layout > div.experience-list > div.experience-statement > span \"ONGOING\""
+    ],
+    "classification": "High priority",
+    "decision": "Replace green small-text status with the graphite/sand supporting-text role."
+  },
+  {
+    "id": 16,
+    "check": "focus-visible",
+    "where": "div.hero-title-system:nth-of-type(1) > div.hero-title-controls:nth-of-type(2) > div.hero-title-buttons > button:nth-of-type(1) \"Show previous professional identity\"",
+    "msg": "Tab stop 6, button \"Show previous professional identity\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "focus-visible"
+    ],
+    "wheres": [
+      "div.hero-title-system:nth-of-type(1) > div.hero-title-controls:nth-of-type(2) > div.hero-title-buttons > button:nth-of-type(1) \"Show previous professional identity\""
+    ],
+    "classification": "Critical",
+    "decision": "Keyboard input finishes the intro before native focus advances; no focus trap in the animation."
+  },
+  {
+    "id": 17,
+    "check": "focus-visible",
+    "where": "div.hero-title-system:nth-of-type(1) > div.hero-title-controls:nth-of-type(2) > div.hero-title-buttons > button:nth-of-type(2) \"Show next professional identity\"",
+    "msg": "Tab stop 7, button \"Show next professional identity\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "focus-visible"
+    ],
+    "wheres": [
+      "div.hero-title-system:nth-of-type(1) > div.hero-title-controls:nth-of-type(2) > div.hero-title-buttons > button:nth-of-type(2) \"Show next professional identity\""
+    ],
+    "classification": "Critical",
+    "decision": "Keep identity controls visible after native Tab completes construction; visible focus ring."
+  },
+  {
+    "id": 18,
+    "check": "focus-visible",
+    "where": "section.hero.shell:nth-of-type(1) > div.hero-identity-block:nth-of-type(2) > div.hero-index:nth-of-type(4) > a.pill-link \"SELECTED WORK\"",
+    "msg": "Tab stop 8, a \"SELECTED WORK\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "focus-visible"
+    ],
+    "wheres": [
+      "section.hero.shell:nth-of-type(1) > div.hero-identity-block:nth-of-type(2) > div.hero-index:nth-of-type(4) > a.pill-link \"SELECTED WORK\""
+    ],
+    "classification": "Critical",
+    "decision": "Keep actions visible during construction, and release motion before focus enters the page."
+  },
+  {
+    "id": 19,
+    "check": "focus-visible",
+    "where": "div.shell > div.project-gallery:nth-of-type(2) > div.projects-grid:nth-of-type(2) > a.project-card:nth-of-type(3) \"Google Sheets wedding website monitoring\"",
+    "msg": "Tab stop 16, a \"Google Sheets wedding website monitoring dashboard\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "focus-visible"
+    ],
+    "wheres": [
+      "div.shell > div.project-gallery:nth-of-type(2) > div.projects-grid:nth-of-type(2) > a.project-card:nth-of-type(3) \"Google Sheets wedding website monitoring\""
+    ],
+    "classification": "Critical",
+    "decision": "Release the full replay before focus can reach an unfinished project."
+  },
+  {
+    "id": 20,
+    "check": "hero-enter",
+    "where": "main#main-content > section.hero.shell",
+    "msg": "the hero does not enter on load: no data-enter on the hero and no head line setting html.m-enter (motion.md, The hero's entrance)",
+    "fix": "put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "hero-enter"
+    ],
+    "wheres": [
+      "main#main-content > section.hero.shell"
+    ],
+    "classification": "False positive",
+    "decision": "A bespoke actual-page entrance already existed; a missing kit-specific data-enter attribute does not prove absent motion. Preserve the signature instead."
+  },
+  {
+    "id": 21,
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "moment-none"
+    ],
+    "wheres": [
+      "(the page)"
+    ],
+    "classification": "Intentional design decision",
+    "decision": "Architectural Wireframe Motion is the authored moment. Randomly dealt kit effects would dilute the approved identity."
+  },
+  {
+    "id": 22,
+    "check": "hidden-content",
+    "where": "h2#work-heading > span \"WORK.\"",
+    "msg": "with scripts switched off (a blocked or failed script) it stays hidden on screen 2, 1.5 s after load (transparent letters): the page shows it only when a script reveals it",
+    "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "hidden-content"
+    ],
+    "wheres": [
+      "h2#work-heading > span \"WORK.\""
+    ],
+    "classification": "False positive",
+    "decision": "Outlined lettering was visible without scripts; the checker treated transparent fill as hidden. Completed headings now use solid ink anyway."
+  },
+  {
+    "id": 23,
+    "check": "hidden-content",
+    "where": "h2#about-heading > span \"BUILDINGFOR USE.\"",
+    "msg": "with scripts switched off (a blocked or failed script) it stays hidden on screen 5, 1.5 s after load (transparent letters): the page shows it only when a script reveals it",
+    "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "hidden-content"
+    ],
+    "wheres": [
+      "h2#about-heading > span \"BUILDINGFOR USE.\""
+    ],
+    "classification": "False positive",
+    "decision": "Outlined profile heading was a visible style, not a script dependency. Solid ink now improves reading."
+  },
+  {
+    "id": 24,
+    "check": "hidden-content",
+    "where": "h2#expertise-heading > span \"BRING.\"",
+    "msg": "with scripts switched off (a blocked or failed script) it stays hidden on screen 6, 1.5 s after load (transparent letters): the page shows it only when a script reveals it",
+    "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "hidden-content"
+    ],
+    "wheres": [
+      "h2#expertise-heading > span \"BRING.\""
+    ],
+    "classification": "False positive",
+    "decision": "Outlined capabilities heading was visible; new system uses solid ink."
+  },
+  {
+    "id": 25,
+    "check": "hidden-content",
+    "where": "h2#experience-heading > span \"CONTEXT.\"",
+    "msg": "with scripts switched off (a blocked or failed script) it stays hidden on screen 8, 1.5 s after load (transparent letters): the page shows it only when a script reveals it",
+    "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "hidden-content"
+    ],
+    "wheres": [
+      "h2#experience-heading > span \"CONTEXT.\""
+    ],
+    "classification": "False positive",
+    "decision": "Outlined experience heading was visible; new system uses solid ink."
+  },
+  {
+    "id": 26,
+    "check": "hero-screen",
+    "where": "main#main-content > section.hero.shell \"01 / INDEPENDENT PORTFOLIOCREATIVEDEVELO\"",
+    "msg": "the hero ends at -1757px on a 900px screen, 2657px above the fold: it ends at the fold, 1px either way (SR-1)",
+    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "hero-screen"
+    ],
+    "wheres": [
+      "main#main-content > section.hero.shell \"01 / INDEPENDENT PORTFOLIOCREATIVEDEVELO\""
+    ],
+    "classification": "False positive",
+    "decision": "The active full-page tour had scrolled away from the hero during sampling. Default opening now stays in the hero."
+  },
+  {
+    "id": 27,
+    "check": "hero-screen",
+    "where": "section#work \"02 / PROJECT INDEXSELECTEDWORK.07 PROJEC\"",
+    "msg": "2657px of the next section shows on the first screen (from -1757px on a 900px screen): nothing below the hero shows at load (SR-1)",
+    "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "hero-screen"
+    ],
+    "wheres": [
+      "section#work \"02 / PROJECT INDEXSELECTEDWORK.07 PROJEC\""
+    ],
+    "classification": "False positive",
+    "decision": "Same active-tour scroll artifact, not an actual first-screen boundary. Verify resting hero independently."
+  },
+  {
+    "id": 28,
+    "check": "section-height",
+    "where": "section#work \"02 / PROJECT INDEXSELECTEDWORK.07 PROJEC\"",
+    "msg": "the section is 3017px tall (3.4 screens), 1217px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "section-height"
+    ],
+    "wheres": [
+      "section#work \"02 / PROJECT INDEXSELECTEDWORK.07 PROJEC\""
+    ],
+    "classification": "Intentional design decision",
+    "decision": "All seven projects and complete titles take their natural height. No cropping or arbitrary two-screen limit."
+  },
+  {
+    "id": 29,
+    "check": "section-height",
+    "where": "div#top > footer.site-footer \"JERIQONDesigned & Developed by Jerico Ib\"",
+    "msg": "the section is 228px tall (0.3 screens), 673px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "section-height"
+    ],
+    "wheres": [
+      "div#top > footer.site-footer \"JERIQONDesigned & Developed by Jerico Ib\""
+    ],
+    "classification": "Intentional design decision",
+    "decision": "Footer is a compact directory, not a forced 900px screen."
+  },
+  {
+    "id": 30,
+    "check": "section-height",
+    "where": "section#expertise \"04 / CAPABILITIESWHAT IBRING.A PRACTICAL\"",
+    "msg": "the section is 1107px tall (1.2 screens), 207px over one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"03 / PROFILEDESIGNINGWIT\", \"06 / GET IN TOUCHHAVE A \", \"05 / EXPERIENCEWORK &CON\") (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "section-height"
+    ],
+    "wheres": [
+      "section#expertise \"04 / CAPABILITIESWHAT IBRING.A PRACTICAL\""
+    ],
+    "classification": "Intentional design decision",
+    "decision": "Reading sections grow to fit their content at zoom and across breakpoints."
+  },
+  {
+    "id": 31,
+    "check": "section-height",
+    "where": "section#about \"03 / PROFILEDESIGNINGWITH INTENT.BUILDIN\"",
+    "msg": "the section starts at 3975px, 375px below the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "section-height"
+    ],
+    "wheres": [
+      "section#about \"03 / PROFILEDESIGNINGWITH INTENT.BUILDIN\""
+    ],
+    "classification": "Intentional design decision",
+    "decision": "No screen-grid snapping; ordinary continuous scrolling and accessible anchors."
+  },
+  {
+    "id": 32,
+    "check": "section-air",
+    "where": "section#work / section#about",
+    "msg": "685px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "section-air"
+    ],
+    "wheres": [
+      "section#work / section#about"
+    ],
+    "classification": "Optional improvement",
+    "decision": "Reduce oversized section padding; use a consistent 64/80/112px responsive rhythm."
+  },
+  {
+    "id": 33,
+    "check": "section-air",
+    "where": "section#expertise \"04 / CAPABILITIESWHAT IBRING.A PRACTICAL\"",
+    "msg": "the section shows no content: its content fills 0% of its 1107px (55% or more) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "section-air"
+    ],
+    "wheres": [
+      "section#expertise \"04 / CAPABILITIESWHAT IBRING.A PRACTICAL\""
+    ],
+    "classification": "False positive",
+    "decision": "The active tour temporarily hid unbuilt capabilities. Default intro no longer hides non-hero content."
+  },
+  {
+    "id": 34,
+    "check": "section-air",
+    "where": "section#experience \"05 / EXPERIENCEWORK &CONTEXT.Hands-on su\"",
+    "msg": "the section shows no content: its content fills 0% of its 896px (55% or more) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "section-air"
+    ],
+    "wheres": [
+      "section#experience \"05 / EXPERIENCEWORK &CONTEXT.Hands-on su\""
+    ],
+    "classification": "False positive",
+    "decision": "The full tour temporarily hid experience; it is fully present in the settled/default page."
+  },
+  {
+    "id": 35,
+    "check": "section-air",
+    "where": "section#contact \"06 / GET IN TOUCHHAVE A PROJECT OR AN ID\"",
+    "msg": "the content fills 8.2% of the section's height (70 of 847px): 55% or more (40% WARN) (and 1 more like it: \"03 / PROFILEDESIGNINGWIT\") (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "section-air"
+    ],
+    "wheres": [
+      "section#contact \"06 / GET IN TOUCHHAVE A PROJECT OR AN ID\""
+    ],
+    "classification": "False positive",
+    "decision": "Transient tour measurement, not empty source content. Default hero-only mode removes the condition."
+  },
+  {
+    "id": 36,
+    "check": "section-air",
+    "where": "section#work > div.shell > div.project-gallery > div.project-filters \"All07Websites01Google Sheets Automation0\"",
+    "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "section-air"
+    ],
+    "wheres": [
+      "section#work > div.shell > div.project-gallery > div.project-filters \"All07Websites01Google Sheets Automation0\""
+    ],
+    "classification": "Intentional design decision",
+    "decision": "Architectural rules are an explicit brand requirement. Preserve the filter separator and technical grid."
+  },
+  {
+    "id": 37,
+    "check": "one-section",
+    "where": "section#expertise \"04 / CAPABILITIESWHAT IBRING.A PRACTICAL\"",
+    "msg": "the screen at scroll 4500px (stride 5) shows 429px of section 4 beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "one-section"
+    ],
+    "wheres": [
+      "section#expertise \"04 / CAPABILITIESWHAT IBRING.A PRACTICAL\""
+    ],
+    "classification": "Intentional design decision",
+    "decision": "A continuous page can show adjacent sections; no forced viewport-height slabs."
+  },
+  {
+    "id": 38,
+    "check": "one-section",
+    "where": "section#work \"02 / PROJECT INDEXSELECTEDWORK.07 PROJEC\"",
+    "msg": "the screen at scroll 3600px (stride 4) shows 375px of section 2 beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "one-section"
+    ],
+    "wheres": [
+      "section#work \"02 / PROJECT INDEXSELECTEDWORK.07 PROJEC\""
+    ],
+    "classification": "Intentional design decision",
+    "decision": "Project index flows into the profile naturally; keep all projects."
+  },
+  {
+    "id": 39,
+    "check": "one-section",
+    "where": "section#contact \"06 / GET IN TOUCHHAVE A PROJECT OR AN ID\"",
+    "msg": "the screen at scroll 6300px (stride 7) shows 226px of section 6 beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (and 4 more like it: scroll 5400px, scroll 900px, scroll 6974px) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "one-section"
+    ],
+    "wheres": [
+      "section#contact \"06 / GET IN TOUCHHAVE A PROJECT OR AN ID\""
+    ],
+    "classification": "Intentional design decision",
+    "decision": "Contact and experience can share a viewport during scrolling."
+  },
+  {
+    "id": 40,
+    "check": "one-heading",
+    "where": "section.hero.shell > div.hero-identity-block > div.hero-brand-lockup > h2.hero-brand \"JERIQON\"",
+    "msg": "the hero holds an h2 (1): its heading is the h1, and an h2 opens the next section (SR-5)",
+    "fix": "give each section one h2, first in its .wrap, and the hero only its h1",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "one-heading"
+    ],
+    "wheres": [
+      "section.hero.shell > div.hero-identity-block > div.hero-brand-lockup > h2.hero-brand \"JERIQON\""
+    ],
+    "classification": "Optional improvement",
+    "decision": "Make JERIQON the sole hero h1; identity is ordinary text, removing the extra h2."
+  },
+  {
+    "id": 41,
+    "check": "one-heading",
+    "where": "h2#work-heading \"SELECTEDWORK.\"",
+    "msg": "headings of two sections show whole on one screen at 6 of 143 scroll positions (4.2%; at scroll 450, 500, 550, 600px), here with \"JERIQON\": at most 3% on a desktop (SR-5)",
+    "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "one-heading"
+    ],
+    "wheres": [
+      "h2#work-heading \"SELECTEDWORK.\""
+    ],
+    "classification": "Optional improvement",
+    "decision": "Removing the extra hero h2 and reducing heading scale also removes this duplicate-heading condition."
+  },
+  {
+    "id": 42,
+    "check": "container-edges",
+    "where": "div#top > header.site-header \"JERIQON PhilippinesRESUME MENUNAVIGATION\"",
+    "msg": "the nav's content runs 56px from the left and 71px from the right (read from its outermost blocks: no .wrap): 56 and 71px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "container-edges"
+    ],
+    "wheres": [
+      "div#top > header.site-header \"JERIQON PhilippinesRESUME MENUNAVIGATION\""
+    ],
+    "classification": "Optional improvement",
+    "decision": "Use shared shell edges and reserve scrollbar gutters on both edges for physical symmetry."
+  },
+  {
+    "id": 43,
+    "check": "container-edges",
+    "where": "main#main-content > section.hero.shell \"01 / INDEPENDENT PORTFOLIOCREATIVEDEVELO\"",
+    "msg": "the content of section 1 runs 56px from the left and 71px from the right (read from its outermost blocks: no .wrap): 56 and 71px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "container-edges"
+    ],
+    "wheres": [
+      "main#main-content > section.hero.shell \"01 / INDEPENDENT PORTFOLIOCREATIVEDEVELO\""
+    ],
+    "classification": "Optional improvement",
+    "decision": "Use the same shell for the hero, with no asymmetric inner padding."
+  },
+  {
+    "id": 44,
+    "check": "container-edges",
+    "where": "section#work \"02 / PROJECT INDEXSELECTEDWORK.07 PROJEC\"",
+    "msg": "the content of section 2 runs 56px from the left and 71px from the right (read from its outermost blocks: no .wrap): 56 and 71px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 2 more like it: \"03 / PROFILEDESIGNINGWIT\", \"06 / GET IN TOUCHHAVE A \") (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "container-edges"
+    ],
+    "wheres": [
+      "section#work \"02 / PROJECT INDEXSELECTEDWORK.07 PROJEC\""
+    ],
+    "classification": "Optional improvement",
+    "decision": "Align all sections to the shared 1280px maximum shell and symmetric gutters."
+  },
+  {
+    "id": 45,
+    "check": "container-edges",
+    "where": "a.skip-link \"Skip to content\"",
+    "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "container-edges"
+    ],
+    "wheres": [
+      "a.skip-link \"Skip to content\""
+    ],
+    "classification": "False positive",
+    "decision": "The skip link must be outside the content flow and first in keyboard order. Keep it."
+  },
+  {
+    "id": 46,
+    "check": "container-edges",
+    "where": "div:nth-of-type(2) \"JERIQON PhilippinesRESUME MENUNAVIGATION\"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 8 more like it: \"1313 × 229Layout1313 × 7\", \"01 / INDEPENDENT PORTFOL\", \"02 / PROJECT INDEXSELECT\") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "container-edges"
+    ],
+    "wheres": [
+      "div:nth-of-type(2) \"JERIQON PhilippinesRESUME MENUNAVIGATION\""
+    ],
+    "classification": "False positive",
+    "decision": "React content wrappers and an aria-hidden SVG portal are valid structure, not visual misalignment."
+  },
+  {
+    "id": 47,
+    "check": "container-edges",
+    "where": "section.hero.shell > div.hero-identity-block > div.hero-brand-lockup > h2.hero-brand \"JERIQON\"",
+    "msg": "the h2 starts 1054px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "container-edges"
+    ],
+    "wheres": [
+      "section.hero.shell > div.hero-identity-block > div.hero-brand-lockup > h2.hero-brand \"JERIQON\""
+    ],
+    "classification": "Optional improvement",
+    "decision": "Remove the right-aligned duplicate brand heading; align the primary brand to the left content edge."
+  },
+  {
+    "id": 48,
+    "check": "container-edges",
+    "where": "section.hero.shell > div.hero-role-block > div.hero-media-caption > p \"BASED IN PHILIPPINESDESIGNING FOR REAL P\"",
+    "msg": "1 text block starts on a left line at x 198, 142px from the container's left: text starts on the container's left, or on one split line (x 613, 725, 836) (and 2 more like it: x 66, \"CREATIVEDEVELOPER\") (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "container-edges"
+    ],
+    "wheres": [
+      "section.hero.shell > div.hero-role-block > div.hero-media-caption > p \"BASED IN PHILIPPINESDESIGNING FOR REAL P\""
+    ],
+    "classification": "Optional improvement",
+    "decision": "Move portrait context into normal reading copy and a consistent figure header."
+  },
+  {
+    "id": 49,
+    "check": "container-edges",
+    "where": "main#main-content > section.hero.shell > div.hero-role-block \"01 / INDEPENDENT PORTFOLIOCREATIVEDEVELO\"",
+    "msg": "a box over half the container wide runs 56-896px, not on the container's lines at 56-1369px (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "container-edges"
+    ],
+    "wheres": [
+      "main#main-content > section.hero.shell > div.hero-role-block \"01 / INDEPENDENT PORTFOLIOCREATIVEDEVELO\""
+    ],
+    "classification": "Intentional design decision",
+    "decision": "The hero has two unequal columns by design. Every box need not span the complete container."
+  },
+  {
+    "id": 50,
+    "check": "row-lines",
+    "where": "div.project-gallery > div.projects-grid > a.project-card.project-card-wide > div.project-proof \"ROLEWeb development · Layout design · Co\"",
+    "msg": "a row of 2 items: its first item starts at 74px, its column's left line at 57px; its last item ends at 766px, its column's right line at 924px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "row-lines"
+    ],
+    "wheres": [
+      "div.project-gallery > div.projects-grid > a.project-card.project-card-wide > div.project-proof \"ROLEWeb development · Layout design · Co\""
+    ],
+    "classification": "Intentional design decision",
+    "decision": "Role and outcome are independent text blocks within a featured case-study layout, not edge-to-edge grid cells."
+  },
+  {
+    "id": 51,
+    "check": "split-pair",
+    "where": "section#about > div.shell.about-layout \"03 / PROFILEDESIGNINGWITH INTENT.BUILDIN\"",
+    "msg": "the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)",
+    "fix": "put the text in the left column and the visual in the right, on every split",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "split-pair"
+    ],
+    "wheres": [
+      "section#about > div.shell.about-layout \"03 / PROFILEDESIGNINGWITH INTENT.BUILDIN\""
+    ],
+    "classification": "False positive",
+    "decision": "The profile split already begins with its text heading; detection was confused by the full-tour hidden state."
+  },
+  {
+    "id": 52,
+    "check": "split-pair",
+    "where": "section#experience > div.shell.experience-layout \"05 / EXPERIENCEWORK &CONTEXT.Hands-on su\"",
+    "msg": "the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)",
+    "fix": "put the text in the left column and the visual in the right, on every split",
+    "widths": [
+      1440
+    ],
+    "from": "consistency",
+    "ids": [
+      "split-pair"
+    ],
+    "wheres": [
+      "section#experience > div.shell.experience-layout \"05 / EXPERIENCEWORK &CONTEXT.Hands-on su\""
+    ],
+    "classification": "False positive",
+    "decision": "The experience split begins with text. No need to add a picture to satisfy a misread box heuristic."
+  },
+  {
+    "id": 53,
+    "check": "text-only",
+    "where": "section#contact \"LET'S BUILD SOMETHING USEFUL.\"",
+    "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "text-only"
+    ],
+    "wheres": [
+      "section#contact \"LET'S BUILD SOMETHING USEFUL.\""
+    ],
+    "classification": "Intentional design decision",
+    "decision": "A typographic closing invitation with a real email action suits this editorial studio; no stock image requirement."
+  },
+  {
+    "id": 54,
+    "check": "heading-scale",
+    "where": "h2#work-heading \"SELECTED WORK.\"",
+    "msg": "an h2 at 54.6px, as large as the h1 (45.3px) or larger (and 1 more like it: \"LET'S BUILD SOMETHING US\")",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "heading-scale"
+    ],
+    "wheres": [
+      "h2#work-heading \"SELECTED WORK.\""
+    ],
+    "classification": "Optional improvement",
+    "decision": "Use a consistent smaller section-heading scale on mobile; brand h1 remains larger."
+  },
+  {
+    "id": 55,
+    "check": "contrast",
+    "where": "div.shell.about-layout > div.about-details > div.about-copy > p:nth-of-type(2) \"My background in technical support, data\"",
+    "msg": "body text over a effect reads at 4.5:1 at its worst tenth (needs 4.5:1) (and 10 more like it: \"FOCUS\", \"STATUS\", \"DATA ENTRY & PROCESSING\", \"DOCUMENTATION\", ...)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "contrast"
+    ],
+    "wheres": [
+      "div.shell.about-layout > div.about-details > div.about-copy > p:nth-of-type(2) \"My background in technical support, data\""
+    ],
+    "classification": "High priority",
+    "decision": "Use graphite supporting text, remove busy global ground, and keep the quiet grid in the actual hero canvas."
+  },
+  {
+    "id": 56,
+    "check": "contrast",
+    "where": "div.expertise-list > article.expertise-item:nth-of-type(4) > div.skill-tags > span:nth-of-type(2) \"IT EQUIPMENT SUPPORT\"",
+    "msg": "body text over a effect reads at 4.3:1 at its worst tenth (needs 4.5:1), on a busy ground",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "contrast"
+    ],
+    "wheres": [
+      "div.expertise-list > article.expertise-item:nth-of-type(4) > div.skill-tags > span:nth-of-type(2) \"IT EQUIPMENT SUPPORT\""
+    ],
+    "classification": "High priority",
+    "decision": "Use graphite labels on the sand surface, preserving at least 4.5:1 after compositing."
+  },
+  {
+    "id": 57,
+    "check": "text-contrast",
+    "where": "div.project-gallery > div.project-filters > button.filter-button.active > span \"07\"",
+    "msg": "a caption, label or muted line in #f5f2eb on #f5f2eb reads 1:1 (needs 4.5:1); 2 like it, like \"ibalin.jerico26@gmail.\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "text-contrast"
+    ],
+    "wheres": [
+      "div.project-gallery > div.project-filters > button.filter-button.active > span \"07\""
+    ],
+    "classification": "False positive",
+    "decision": "Ancestor inverse surfaces were missed: active filter uses dark background and light text, contact email uses charcoal. Verify both computed surfaces."
+  },
+  {
+    "id": 58,
+    "check": "text-contrast",
+    "where": "a.project-card:nth-of-type(5) > div.project-meta > div > p.micro-label \"05 / GOOGLE SHEETS AUTOMATION\"",
+    "msg": "a caption, label or muted line in #adaaa4 on #f5f2eb reads 2.07:1 (needs 4.5:1); 2 like it, like \"SELECTED WORK\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "text-contrast"
+    ],
+    "wheres": [
+      "a.project-card:nth-of-type(5) > div.project-meta > div > p.micro-label \"05 / GOOGLE SHEETS AUTOMATION\""
+    ],
+    "classification": "False positive",
+    "decision": "The full-tour intermediate fade was sampled. Default non-hero content is settled; metadata now uses strong graphite/sand."
+  },
+  {
+    "id": 59,
+    "check": "text-contrast",
+    "where": "a.project-card:nth-of-type(5) > div.project-meta > div > h3 \"ATTENDANCE AUTOMATION & STORE OPENING MO\"",
+    "msg": "a caption, label or muted line in #7b7a76 on #f5f2eb reads 3.86:1 (needs 4.5:1)",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "text-contrast"
+    ],
+    "wheres": [
+      "a.project-card:nth-of-type(5) > div.project-meta > div > h3 \"ATTENDANCE AUTOMATION & STORE OPENING MO\""
+    ],
+    "classification": "False positive",
+    "decision": "Another transitional opacity sample. Project headings now use solid ink and readable size."
+  },
+  {
+    "id": 60,
+    "check": "text-contrast",
+    "where": "div.experience-list > article.experience-entry:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(2) \"Manage ERP inventory transactions, audit\"",
+    "msg": "body text in #6b6862 on #f5f2eb reads 4.97:1 (needs 7:1); 2 like it, like \"Provided computer hard\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "text-contrast"
+    ],
+    "wheres": [
+      "div.experience-list > article.experience-entry:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(2) \"Manage ERP inventory transactions, audit\""
+    ],
+    "classification": "High priority",
+    "decision": "Graphite reading text replaces the old muted gray; larger body and stable line height."
+  },
+  {
+    "id": 61,
+    "check": "photo-upscale",
+    "where": "div.projects-grid > a.project-card.project-card-wide > div.project-visual.blueprint-host > img \"img: Illustrative warm-toned wedding inv\"",
+    "msg": "image: 390x219 shown at 360x294, blown up 1.34x",
+    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+    "widths": [
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "photo-upscale"
+    ],
+    "wheres": [
+      "div.projects-grid > a.project-card.project-card-wide > div.project-visual.blueprint-host > img \"img: Illustrative warm-toned wedding inv\""
+    ],
+    "classification": "High priority",
+    "decision": "Preserve native artwork aspect ratios, use contain for thumbnails, and provide adequate responsive sizes."
+  },
+  {
+    "id": 62,
+    "check": "fold-action",
+    "where": "section.hero.shell > div.hero-identity-block > div.hero-index > a.pill-link",
+    "msg": "the hero's main button \"SELECTED WORK\" shows only 8px of itself at the bottom of the first screen (844px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "fold-action"
+    ],
+    "wheres": [
+      "section.hero.shell > div.hero-identity-block > div.hero-index > a.pill-link"
+    ],
+    "classification": "High priority",
+    "decision": "Put both mobile actions before the portrait and verify they fit within every requested first viewport."
+  },
+  {
+    "id": 63,
+    "check": "menu-toggle",
+    "where": "div.shell.header-inner > div.header-utilities > div.theme-control > button.theme-toggle \"Switch to dark mode\"",
+    "msg": "the menu button (\"Switch to dark mode\") has no aria-expanded: a screen reader cannot tell the menu is open or shut",
+    "fix": "use the starter's button: <button class=\"nav__toggle\" type=\"button\" aria-expanded=\"false\" aria-label=\"Menu\">; system.js flips it",
+    "widths": [
+      390
+    ],
+    "from": "consistency",
+    "ids": [
+      "menu-toggle"
+    ],
+    "wheres": [
+      "div.shell.header-inner > div.header-utilities > div.theme-control > button.theme-toggle \"Switch to dark mode\""
+    ],
+    "classification": "False positive",
+    "decision": "Theme switch is an ordinary action, not an expandable menu. Keep its accurate accessible name; menu alone has aria-expanded."
+  },
+  {
+    "id": 64,
+    "check": "container",
+    "where": "page",
+    "msg": "no .wrap",
+    "fix": "put the content in one .wrap",
+    "widths": [
+      1440,
+      390
+    ],
+    "from": "layout",
+    "ids": [
+      "container"
+    ],
+    "wheres": [
+      "page"
+    ],
+    "classification": "False positive",
+    "decision": "The project uses .shell as its shared container; .wrap is a kit convention, not a browser requirement."
+  }
+]

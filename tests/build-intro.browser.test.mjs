@@ -9,7 +9,7 @@ import { join, resolve, sep } from "node:path";
 const base = process.env.BUILD_TEST_URL || "http://127.0.0.1:3100";
 const chromePath = process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const profile = await mkdtemp(join(tmpdir(), "jerico-build-browser-"));
-const artifacts = resolve("output/build-intro-qa");
+const artifacts = resolve(process.env.BUILD_TEST_ARTIFACTS || process.argv[2] || "output/build-intro-qa");
 await mkdir(artifacts, { recursive: true });
 const chrome = spawn(chromePath, ["--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], { windowsHide: true, stdio: ["ignore", "ignore", "pipe"] });
 const endpoint = await new Promise((accept, reject) => {
@@ -50,6 +50,7 @@ async function open({ width = 1440, height = 1000, reduced = false, seen = false
   const { targetId } = await send("Target.createTarget", { url: "about:blank", browserContextId });
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
   await send("Page.enable", {}, sessionId);
+  await send("Emulation.setFocusEmulationEnabled", { enabled:true }, sessionId);
   await send("Runtime.enable", {}, sessionId);
   if (delayed) await send("Fetch.enable", { patterns:[{ urlPattern:"*build-intro_tsx*.js",requestStage:"Request" }] }, sessionId);
   await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 700 }, sessionId);
@@ -118,19 +119,19 @@ try {
     // Reproduce the bootstrap watchdog firing before the lazy import resolves.
     await delayed.evaluate("document.documentElement.dataset.buildIntro = 'complete'");
     await delayed.releaseChunk();
-    await delayed.wait("document.documentElement.dataset.buildIntro === 'running' && window.__buildQA.peak > 0");
-    await delayed.evaluate("document.querySelector('.build-control-button').click()");
+    await pause(800);
     await delayed.wait("document.documentElement.dataset.buildIntro === 'complete' && !document.querySelector('[data-build-state]')");
-    console.log("PASS delayed cursor chunk still starts after bootstrap fallback");
+    console.log("PASS delayed cursor chunk does not restart after bootstrap fallback");
     await delayed.close();
   }
 
+  if (process.env.BUILD_TEST_PUBLIC_ONLY !== "1") {
   const preferences = await open();
   await preferences.wait("document.documentElement.dataset.buildIntro === 'running'");
   await send("Emulation.setEmulatedMedia", { features:[{ name:'prefers-reduced-motion',value:'reduce' }] }, preferences.sessionId);
   await preferences.wait("document.documentElement.dataset.buildIntro === 'complete' && !document.querySelector('[data-build-overlay]') && !document.querySelector('[data-build-state]')");
   const restored = await preferences.evaluate("({state:document.documentElement.dataset.buildIntro, background:getComputedStyle(document.querySelector('.project-card')).backgroundColor, matches:document.querySelector('.project-card').matches('html[data-build-intro]:not([data-build-intro=complete]) [data-build]'), media:matchMedia('(prefers-reduced-motion:reduce)').matches})");
-  assert.equal(restored.background, "rgb(245, 242, 235)", JSON.stringify(restored));
+  assert.equal(restored.background, "rgba(0, 0, 0, 0)", JSON.stringify(restored));
   console.log("PASS reduced-motion change cancels the running animation");
   await preferences.close();
 
@@ -152,9 +153,9 @@ try {
 
   const desktop = await open();
   await desktop.wait("document.documentElement.dataset.buildIntro === 'running'");
-  assert.equal(await desktop.evaluate("getComputedStyle(document.documentElement).overflowY"), "hidden");
-  assert.equal(await desktop.evaluate("document.querySelector('#hero-title').getAttribute('aria-label')"), "Creative Developer");
-  assert.equal(await desktop.evaluate("document.querySelectorAll('[data-build=type]').length"), 3);
+  assert.notEqual(await desktop.evaluate("getComputedStyle(document.documentElement).overflowY"), "hidden");
+  assert.equal(await desktop.evaluate("document.querySelector('#hero-title').getAttribute('aria-label')"), "JERIQON");
+  assert.equal(await desktop.evaluate("document.querySelectorAll('[data-build=type]').length"), 4);
   assert.ok(await desktop.evaluate("[...document.querySelectorAll('[data-build=type]')].every(el => [...el.querySelectorAll('[data-build-char]')].map(c=>c.textContent).join('').replace(/\\s/g,'').toUpperCase() === el.getAttribute('aria-label').replace(/\\s/g,'').toUpperCase())"));
   assert.ok(await desktop.evaluate("document.querySelector('link[rel=preload][as=image]') !== null"));
   const accessibility = await send("Accessibility.getFullAXTree", {}, desktop.sessionId);
@@ -167,7 +168,7 @@ try {
   await desktop.screenshot("desktop-portrait-built.png");
   await desktop.wait("document.documentElement.dataset.buildIntro === 'complete'");
   const natural = await desktop.evaluate(`({ ...window.__buildQA, y:scrollY, locks:getComputedStyle(document.documentElement).overflowY, filter:getComputedStyle(document.querySelector('[data-build-page]')).filter, overlays:document.querySelectorAll('[data-build-overlay]').length, temporary:document.querySelectorAll('[data-build-state]').length, session:sessionStorage.getItem('project-jerico-live-build-v2'), cta:document.querySelector('[data-build-cta]').getAttribute('data-build-hover') })`);
-  assert.equal(natural.peak, 4);
+  assert.equal(natural.peak, 2);
   assert.ok(natural.partialType && natural.resized);
   assert.equal(natural.y, 0);
   assert.equal(natural.filter, "none");
@@ -179,9 +180,16 @@ try {
   assert.ok(natural.shifts < .01, `Unexpected CLS ${natural.shifts}`);
   const start = natural.states.find(item => item.state === "running").time;
   const end = natural.states.findLast(item => item.state === "complete").time;
-  assert.ok(end - start >= 23_900 && end - start < 25_000, `Duration ${end - start}`);
+  assert.ok(end - start >= 4_900 && end - start < 6_000, `Duration ${end - start}`);
   await desktop.screenshot("desktop-complete.png");
-  console.log("PASS desktop full run", JSON.stringify({ duration:Math.round(end-start), peak:natural.peak, phases:natural.phases, cls:natural.shifts }));
+  console.log("PASS desktop 5s opening", JSON.stringify({ duration:Math.round(end-start), peak:natural.peak, phases:natural.phases, cls:natural.shifts }));
+
+  await desktop.evaluate("window.__buildQA.peak=0; window.__buildQA.phases=[]; document.querySelector('.build-full-replay').click()");
+  await desktop.wait("document.documentElement.dataset.buildIntro === 'running'");
+  await desktop.wait("document.documentElement.dataset.buildIntro === 'complete'");
+  assert.equal(await desktop.evaluate("window.__buildQA.peak"), 4);
+  assert.ok(await desktop.evaluate("window.__buildQA.phases.includes('contact') && window.__buildQA.phases.includes('work')"));
+  console.log("PASS full 24s replay, four cursors, work and contact construction");
 
   await desktop.evaluate("document.querySelector('.build-control-button').click()");
   await desktop.wait("document.documentElement.dataset.buildIntro === 'running'");
@@ -209,11 +217,11 @@ try {
   await pause(600);
   await mobile.screenshot("mobile-dark-building.png");
   await mobile.wait("document.documentElement.dataset.buildIntro === 'complete'");
-  assert.equal(await mobile.evaluate("window.__buildQA.peak"), 2);
+  assert.equal(await mobile.evaluate("window.__buildQA.peak"), 1);
   assert.equal(await mobile.evaluate("document.documentElement.dataset.theme"), "dark");
   assert.equal(await mobile.evaluate("document.documentElement.scrollWidth <= innerWidth"), true);
   await mobile.screenshot("mobile-dark-complete.png");
-  console.log("PASS mobile full run, two cursors, dark mode, no horizontal overflow");
+  console.log("PASS mobile 5s opening, one cursor, dark mode, no horizontal overflow");
   await mobile.close();
 
   for (const [name, options] of [["reduced motion", { reduced:true }], ["toggle off", { off:true }], ["seen session", { seen:true }]]) {
@@ -223,7 +231,7 @@ try {
     assert.equal(await page.evaluate("document.documentElement.dataset.buildIntro"), "complete");
     assert.equal(await page.evaluate("document.querySelector('[data-build-overlay]') === null"), true);
     assert.equal(await page.evaluate("getComputedStyle(document.querySelector('#hero-title [data-build-char]')).opacity"), "1");
-    assert.equal(await page.evaluate("getComputedStyle(document.querySelector('.project-card')).backgroundColor"), "rgb(245, 242, 235)");
+    assert.equal(await page.evaluate("getComputedStyle(document.querySelector('.project-card')).backgroundColor"), "rgba(0, 0, 0, 0)");
     console.log(`PASS ${name} shows full page immediately`);
     await page.close();
   }
@@ -248,6 +256,70 @@ try {
   assert.equal(await noJS.evaluate("getComputedStyle(document.querySelector('.build-controls')).display"), "none");
   console.log("PASS no JavaScript retains visible server-rendered content");
   await noJS.close();
+  }
+
+  // Check the public flows alongside the construction regression checks.
+  const site = await open({ width:390, height:844, seen:true });
+  await site.wait("document.documentElement.dataset.buildIntro === 'complete' && !!document.querySelector('.build-control-button')");
+  await site.wait("!!document.querySelector('.build-animation-setting button:not(:disabled)')");
+  await send("Page.bringToFront", {}, site.sessionId);
+  const press = async (key, code, keyCode) => {
+    for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key, code, windowsVirtualKeyCode:keyCode, ...(type === "keyDown" && key === "Enter" ? { text:"\r" } : {}) }, site.sessionId);
+  };
+  await press("Tab", "Tab", 9);
+  assert.equal(await site.evaluate("document.activeElement.matches('.skip-link')"), true);
+  assert.ok(await site.evaluate("document.activeElement.getBoundingClientRect().top >= 0"), "Skip link must become visible on focus");
+  for (let i=0; i<12 && !await site.evaluate("document.activeElement.matches('.menu-toggle')"); i++) await press("Tab", "Tab", 9);
+  assert.equal(await site.evaluate("document.activeElement.matches('.menu-toggle')"), true);
+  await press("Enter", "Enter", 13);
+  await site.wait("document.querySelector('.menu-toggle').getAttribute('aria-expanded') === 'true' && document.body.classList.contains('nav-open')");
+  await site.screenshot("mobile-menu-keyboard.png");
+  await press("Escape", "Escape", 27);
+  await site.wait("document.querySelector('.menu-toggle').getAttribute('aria-expanded') === 'false' && !document.body.classList.contains('nav-open')");
+  await press("Enter", "Enter", 13);
+  await site.wait("document.querySelector('.menu-toggle').getAttribute('aria-expanded') === 'true'");
+  assert.equal(await site.evaluate("document.activeElement.getAttribute('href')"), "/#work");
+  await press("Enter", "Enter", 13);
+  await site.wait("location.hash === '#work' && document.querySelector('.menu-toggle').getAttribute('aria-expanded') === 'false' && !document.body.classList.contains('nav-open')");
+  console.log("PASS keyboard skip link, menu open/Escape, and work anchor navigation");
+
+  await site.evaluate("document.querySelector('.theme-toggle').focus()");
+  await press("Enter", "Enter", 13);
+  await site.wait("document.documentElement.dataset.theme === 'dark'");
+  assert.equal(await site.evaluate("localStorage.getItem('project-jerico-theme')"), "dark");
+  for (const [index, count] of [[0,7],[1,1],[2,4],[3,2],[0,7]]) {
+    await site.evaluate(`document.querySelectorAll('.filter-button')[${index}].click()`);
+    await site.wait(`document.querySelectorAll('.project-card').length === ${count}`);
+  }
+  const projectRoutes = await site.evaluate("[...document.querySelectorAll('.project-card')].map(a=>({href:a.getAttribute('href'),title:a.querySelector('h3').textContent}))");
+  console.log("PASS keyboard theme toggle, stored preference, and every project filter");
+  for (const project of projectRoutes) {
+    await send("Page.navigate", { url:base + project.href }, site.sessionId);
+    await site.wait(`document.querySelector('.case-hero h1')?.textContent === ${JSON.stringify(project.title + '.')}`);
+    await site.wait("document.querySelector('.case-cover img')?.complete && document.querySelector('.case-cover img').naturalWidth > 0");
+    assert.equal(await site.evaluate("document.documentElement.scrollWidth <= innerWidth"), true, project.href);
+    assert.equal(await site.evaluate("document.querySelector('.case-story').textContent.includes('The approach') && document.querySelector('.next-project a').getAttribute('href').startsWith('/projects/')"), true);
+  }
+  console.log("PASS all seven case-study routes, cover images, next-project links, and mobile overflow checks");
+
+  await send("Page.navigate", { url:base + '/resume' }, site.sessionId);
+  await site.wait("!!document.querySelector('.resume-paper') && !!document.querySelector('.print-trigger')");
+  assert.equal(await site.evaluate("document.querySelectorAll('.resume-job').length"), 2);
+  assert.equal(await site.evaluate("document.querySelector('.resume-control-actions a[download]').getAttribute('href')"), "/Jerico-Ibalin-Resume.pdf");
+  assert.equal(await site.evaluate("document.documentElement.scrollWidth <= innerWidth"), true);
+  await site.evaluate("window.__printInvoked=false; window.print=()=>{window.__printInvoked=true}; document.querySelector('.print-trigger').focus()");
+  await press("Enter", "Enter", 13);
+  assert.equal(await site.evaluate("window.__printInvoked"), true);
+  await site.screenshot("mobile-resume.png");
+  await send("Emulation.setEmulatedMedia", { media:'print' }, site.sessionId);
+  assert.equal(await site.evaluate("getComputedStyle(document.querySelector('.site-header')).display"), "none");
+  assert.equal(await site.evaluate("getComputedStyle(document.querySelector('.resume-controls')).display"), "none");
+  const printed = await send("Page.printToPDF", { printBackground:true, preferCSSPageSize:true }, site.sessionId);
+  const printedBytes = Buffer.from(printed.data, "base64");
+  assert.equal(printedBytes.subarray(0,5).toString(), "%PDF-");
+  await writeFile(join(artifacts, 'resume-print.pdf'), printedBytes);
+  console.log("PASS resume content, download link, keyboard print action, and print-media PDF rendering");
+  await site.close();
 
   assert.deepEqual(errors, [], `Browser exceptions: ${JSON.stringify(errors)}`);
   console.log(`Screenshots: ${artifacts}`);

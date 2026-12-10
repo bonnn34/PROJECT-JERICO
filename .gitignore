@@ -7,3 +7,9 @@ out
 .DS_Store
 *.tsbuildinfo
 .vercel
+
+# Local JERIQON V2 audit reports, screenshots, and isolated browser profiles.
+.taste-skill/
+output/jeriqon-v2-audit/
+.playwright-cli/
+.impeccable/hook.cache.json

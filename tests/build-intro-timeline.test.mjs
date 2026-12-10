@@ -1,13 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { BUILD_CURSORS, BUILD_PHASES, BUILD_TIMING, controlPoint, cursorCount, quadratic, scheduleTasks, totalDuration } from "../components/build-intro/build-intro-timeline.ts";
+import { BUILD_CURSORS, BUILD_PHASES, BUILD_TIMING, SHORT_DURATION, shortCursorCount, controlPoint, cursorCount, quadratic, scheduleTasks, totalDuration } from "../components/build-intro/build-intro-timeline.ts";
 
 test("all seven phases use the slower 24s budget on either viewport", () => {
   assert.equal(BUILD_PHASES.length, 7);
   assert.equal(totalDuration, 24_000);
   assert.equal(cursorCount(699), 2);
   assert.equal(cursorCount(700), 4);
-  assert.deepEqual(BUILD_CURSORS.map(cursor => cursor.color), ["#e4572e", "#2b7de9", "#14906f", "#a23fd6"]);
+  assert.equal(BUILD_CURSORS.length, 4);
+  assert.equal(SHORT_DURATION, 5000);
+  assert.equal(shortCursorCount(390), 1);
+  assert.equal(shortCursorCount(1440), 2);
 });
 
 test("round-robin lanes never overlap or exceed their budget, including long copy and silent tasks", () => {

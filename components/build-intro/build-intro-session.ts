@@ -1,4 +1,4 @@
-import { BUILD_PHASES, BUILD_TIMING as T, buildEnd, clamp, controlPoint, cursorCount, ease, phaseDuration, quadratic, scheduleTasks, totalDuration, type Point } from "./build-intro-timeline";
+import { BUILD_PHASES, BUILD_TIMING as T, SHORT_DURATION, shortCursorCount, buildEnd, clamp, controlPoint, cursorCount, ease, phaseDuration, quadratic, scheduleTasks, totalDuration, type BuildPreset, type Point } from "./build-intro-timeline";
 import type { BuildCallbacks } from "./use-build-intro";
 
 type Task = {
@@ -12,12 +12,13 @@ const point = (x = 0, y = 0): Point => ({ x, y });
 const set = (element: Element, name: string, value: number | string) => element.setAttribute(name, String(value));
 
 /** One RAF clock drives the actual page. All geometry drawing stays in the SVG. */
-export function createBuildSession(page: HTMLElement, overlay: SVGSVGElement, callbacks: BuildCallbacks) {
+export function createBuildSession(page: HTMLElement, overlay: SVGSVGElement, callbacks: BuildCallbacks, preset: BuildPreset = "full") {
   const html = document.documentElement;
   const width = window.innerWidth, height = window.innerHeight;
-  const count = cursorCount(width);
-  const elements = Array.from(page.querySelectorAll<HTMLElement>("[data-build]"));
-  const phases: Phase[] = BUILD_PHASES.map(name => ({
+  const short = preset === "short";
+  const count = short ? shortCursorCount(width) : cursorCount(width);
+  const elements = Array.from(page.querySelectorAll<HTMLElement>(short ? '.hero [data-build]' : '[data-build]'));
+  const phases: Phase[] = (short ? ["hero"] : BUILD_PHASES).map(name => ({
     elements: elements.filter(element => element.dataset.buildPhase === name)
       .sort((a, b) => Number(a.dataset.buildOrder || 0) - Number(b.dataset.buildOrder || 0)),
   }));
@@ -42,6 +43,7 @@ export function createBuildSession(page: HTMLElement, overlay: SVGSVGElement, ca
   let started = performance.now(), hiddenAt: number | undefined;
 
   html.dataset.buildIntro = "running";
+  html.dataset.buildPreset = preset;
   elements.forEach(element => { element.dataset.buildState = "pending"; });
   callbacks.onProgress(0);
   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -73,7 +75,7 @@ export function createBuildSession(page: HTMLElement, overlay: SVGSVGElement, ca
     history.scrollRestoration = priorRestoration;
     document.removeEventListener("keydown", blockKeys, true);
     document.removeEventListener("focusin", blockFocus, true);
-    for (const type of ["click", "pointerdown", "pointermove", "wheel", "touchmove"]) document.removeEventListener(type, blockInput, true);
+    for (const type of ["pointerdown", "wheel", "touchmove"]) document.removeEventListener(type, blockInput, true);
     document.removeEventListener("visibilitychange", visibilityChanged);
     window.removeEventListener("resize", viewportChanged);
     window.removeEventListener("pagehide", finish);
@@ -86,19 +88,20 @@ export function createBuildSession(page: HTMLElement, overlay: SVGSVGElement, ca
   function finish() {
     if (stopped) return;
     html.dataset.buildIntro = "complete";
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if (!short) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     destroy();
     callbacks.onComplete();
   }
   function isControl(event: Event) { return event.target instanceof Element && !!event.target.closest("[data-build-controls]"); }
-  function blockInput(event: Event) { if (!isControl(event)) { event.preventDefault(); event.stopImmediatePropagation(); } }
+  // A real interaction finishes the construction before the native action runs.
+  function blockInput(event: Event) { if (!isControl(event)) finish(); }
   function blockKeys(event: KeyboardEvent) {
     if (event.key === "Escape") { event.preventDefault(); finish(); return; }
-    if (event.key === "Tab") { event.preventDefault(); document.querySelector<HTMLButtonElement>(".build-control-button")?.focus({ preventScroll: true }); return; }
+    if (event.key === "Tab") { finish(); return; }
     if (!isControl(event) && [" ", "Enter", "ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"].includes(event.key)) blockInput(event);
   }
   function blockFocus(event: FocusEvent) {
-    if (!isControl(event)) document.querySelector<HTMLButtonElement>(".build-control-button")?.focus({ preventScroll: true });
+    if (!isControl(event)) finish();
   }
   function visibilityChanged() {
     if (stopped) return;
@@ -118,7 +121,7 @@ export function createBuildSession(page: HTMLElement, overlay: SVGSVGElement, ca
   }
   document.addEventListener("keydown", blockKeys, true);
   document.addEventListener("focusin", blockFocus, true);
-  for (const type of ["click", "pointerdown", "pointermove", "wheel", "touchmove"]) document.addEventListener(type, blockInput, { capture: true, passive: false });
+  for (const type of ["pointerdown", "wheel", "touchmove"]) document.addEventListener(type, blockInput, { capture: true, passive: true });
   document.addEventListener("visibilitychange", visibilityChanged);
   window.addEventListener("resize", viewportChanged);
   window.addEventListener("pagehide", finish);
@@ -184,7 +187,7 @@ export function createBuildSession(page: HTMLElement, overlay: SVGSVGElement, ca
       const reveal = clamp((p - .53) / .35);
       task.element.dataset.buildState = "revealing";
       task.element.style.opacity = String(clamp(reveal * 3));
-      task.images.forEach(image => { image.style.filter = `blur(${(1 - reveal) * 14}px)`; });
+      if (!short && width >= 700) task.images.forEach(image => { image.style.filter = `blur(${(1 - reveal) * 8}px)`; });
       if (task.typed) {
         const amount = Math.floor(reveal * task.chars.length);
         for (let i = task.revealed; i < amount; i++) task.chars[i].style.opacity = "1";
@@ -203,6 +206,26 @@ export function createBuildSession(page: HTMLElement, overlay: SVGSVGElement, ca
     if (stopped) return;
     const elapsed = now - started;
     hideActors();
+    if (short) {
+      if (elapsed >= SHORT_DURATION) { finish(); return; }
+      if (elapsed >= 4400) {
+        phases[0].tasks?.forEach(completeTask);
+        html.dataset.buildIntro = "finishing";
+        overlay.style.opacity = String(1 - clamp((elapsed - 4400) / 600));
+        if (!ready) { ready = true; callbacks.onReady(); }
+      } else if (elapsed >= 600) {
+        const phase = phases[0];
+        if (!phase.tasks) prepare(phase);
+        const local = (elapsed - 600) / 3800 * T.build;
+        phase.tasks!.forEach(task => {
+          if (task.done || !task.visible || local < task.start) return;
+          if (local >= task.start + task.duration) completeTask(task);
+          else drawTask(task, local);
+        });
+      }
+      frame = requestAnimationFrame(tick);
+      return;
+    }
     if (elapsed >= totalDuration) { finish(); return; }
     if (elapsed >= buildEnd) {
       phases.forEach(phase => phase.tasks?.forEach(completeTask));

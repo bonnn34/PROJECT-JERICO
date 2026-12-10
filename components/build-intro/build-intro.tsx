@@ -2,12 +2,12 @@
 
 import { useRef } from "react";
 import { createPortal } from "react-dom";
-import { BUILD_CURSORS } from "./build-intro-timeline";
+import { BUILD_CURSORS, type BuildPreset } from "./build-intro-timeline";
 import { useBuildIntro, type BuildCallbacks } from "./use-build-intro";
 
-export default function BuildIntro(callbacks: BuildCallbacks) {
+export default function BuildIntro({ preset, ...callbacks }: BuildCallbacks & { preset: BuildPreset }) {
   const overlay = useRef<SVGSVGElement>(null);
-  useBuildIntro(overlay, callbacks);
+  useBuildIntro(overlay, callbacks, preset);
   return createPortal(<svg ref={overlay} className="build-overlay" aria-hidden="true" focusable="false" data-build-overlay>
     {BUILD_CURSORS.map((cursor, index) => <g key={cursor.name} data-build-cursor={index} color={cursor.color} opacity="0">
       <g data-selection opacity="0">

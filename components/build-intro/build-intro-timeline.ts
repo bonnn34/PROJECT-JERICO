@@ -1,11 +1,17 @@
 // A revised key lets visitors see the corrected intro once after updating.
 export const BUILD_SESSION_KEY = "project-jerico-live-build-v2";
+// Keep the existing session/preference keys. This additive marker remembers a
+// completed/skipped short intro between browser sessions; it never opts motion in.
+export const BUILD_VISIT_KEY = "jeriqon-intro-seen-v1";
+export type BuildPreset = "short" | "full";
+export const SHORT_DURATION = 5_000;
+export const shortCursorCount = (width: number) => width < 700 ? 1 : 2;
 
 export const BUILD_CURSORS = [
-  { name: "Layout", color: "#e4572e" },
-  { name: "Frontend", color: "#2b7de9" },
-  { name: "Copy", color: "#14906f" },
-  { name: "Visual", color: "#a23fd6" },
+  { name: "Layout", color: "#414a40" },
+  { name: "Frontend", color: "#59654a" },
+  { name: "Copy", color: "#665b48" },
+  { name: "Visual", color: "#414a40" },
 ] as const;
 
 // A slower fixed budget gives the approach, drag and typing time to register.
