@@ -1,4 +1,9 @@
 :root {
+  --brand-accent: #879773;
+  --brand-charcoal: #262822;
+  --brand-graphite: #414a40;
+  --brand-sand: #d5c8b5;
+  --brand-lime: #ddf99b;
   --paper: #f5f2eb;
   --paper-deep: #e6e0d7;
   --ink: #0b0b0b;
@@ -33,6 +38,7 @@
 }
 
 :root[data-theme="dark"] {
+  --brand-accent: #ddf99b;
   --paper: #0b0b0b;
   --paper-deep: #191919;
   --ink: #f5f2eb;
@@ -694,3 +700,8 @@ body.preloader-lock { overflow: hidden; }
   .resume-skills { gap: 4px; }
   .resume-projects-section { break-before: page; }
 }
+
+/* JERIQON V2: provisional wordmark, while preserving the original layout. */
+.project-jerico-wordmark-type strong { line-height: 1; letter-spacing: -.045em; }
+.hero-brand { font-size: clamp(38px, 3.9vw, 68px); }
+@media (max-width: 800px) { .hero-brand { font-size: clamp(40px, 10vw, 68px); } }

@@ -27,7 +27,7 @@ export function ProjectJericoMark({
   ...props
 }: ProjectJericoMarkProps) {
   const [isPrecisionActive, setPrecisionActive] = useState(false);
-  const accessibleTitle = title ?? (interactive ? "Toggle Project Jerico precision guides" : undefined);
+  const accessibleTitle = title ?? (interactive ? "Toggle JERIQON precision guides" : undefined);
 
   const handleClick = (event: MouseEvent<SVGSVGElement>) => {
     if (interactive) setPrecisionActive((active) => !active);
@@ -81,18 +81,17 @@ export function ProjectJericoMark({
             <path d="M113 120h14M120 113v14" vectorEffect="non-scaling-stroke" />
           </g>
           <g className="pj-precision-label" fill="currentColor" fontFamily="Courier New, monospace" textAnchor="end">
-            <text x="220" y="216" fontSize="6.5" fontWeight="700" letterSpacing="0.7">PJ / 001</text>
-            <text className="pj-precision-label-secondary" x="220" y="228" fontSize="5.5" letterSpacing="0.24">PROJECT JERICO / WEB / DESIGN / SYSTEMS</text>
+            <text x="220" y="216" fontSize="6.5" fontWeight="700" letterSpacing="0.7">JQ / 001</text>
+            <text className="pj-precision-label-secondary" x="220" y="228" fontSize="5.5" letterSpacing="0.24">JERIQON / WEB / DESIGN / SYSTEMS</text>
           </g>
         </g>
       )}
       <g className="pj-glyph-frame" transform={construction ? "translate(38 38) scale(.82)" : "translate(20 20)"}>
         <g className="pj-glyph" fill="currentColor">
-          <path
-            fillRule="evenodd"
-            d="M30 32h62c27 0 43 16 43 43s-16 43-43 43H68v50H30V32Zm38 32v24h22c7 0 10-5 10-12s-3-12-10-12H68Z"
-          />
-          <path d="M128 32h42v90c0 31-19 49-50 49-29 0-47-17-47-46h37c0 11 3 16 11 16 5 0 7-4 7-17V32Z" />
+          {/* Provisional JQ mark: final vector artwork is pending approval. */}
+          <path d="M16 44H76V114Q76 153 36 153H16V129H36Q52 129 52 114V68H16Z" />
+          <circle cx="134" cy="94" r="35" fill="none" stroke="currentColor" strokeWidth="24" />
+          <path d="M139 108L181 150" fill="none" stroke="var(--brand-accent, currentColor)" strokeWidth="24" />
         </g>
       </g>
     </svg>
@@ -108,8 +107,7 @@ export function ProjectJericoWordmark({ className = "", label, showMark = true }
     >
       {showMark && <ProjectJericoMark className="project-jerico-wordmark-mark" />}
       <span className="project-jerico-wordmark-type" aria-hidden="true">
-        <strong>PROJECT</strong>
-        <strong>JERICO</strong>
+        <strong>JERIQON</strong>
       </span>
     </span>
   );

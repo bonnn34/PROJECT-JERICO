@@ -11,7 +11,7 @@ import { ConstructionPreferences } from "@/components/construction/construction-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} — Web Developer & Digital Creative`,
+    default: `JERIQON | ${profile.name} — Web Developer & Digital Creative`,
     template: `%s | ${profile.name}`,
   },
   description: profile.introduction,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "Project Jerico",
+    siteName: "JERIQON",
     locale: "en_PH",
     title: `${profile.name} — Portfolio`,
     description: profile.introduction,

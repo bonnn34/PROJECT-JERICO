@@ -35,7 +35,7 @@ export function SiteHeader() {
   return (
     <header className="site-header" data-build="header" data-build-phase="hero" data-build-order="0">
       <div className="shell header-inner">
-        <Link href="/" aria-label={`Project Jerico, ${profile.name} portfolio home`} className="wordmark" onClick={() => setOpen(false)}><ProjectJericoWordmark className="header-brand-lockup" /></Link>
+        <Link href="/" aria-label={`JERIQON, ${profile.name} portfolio home`} className="wordmark" onClick={() => setOpen(false)}><ProjectJericoWordmark className="header-brand-lockup" /></Link>
         <div className="header-utilities"><span className="header-location"><i /> {profile.location}</span><ThemeControl /><Link className="header-resume" href="/resume">RESUME <ArrowUpRight size={13} /></Link><button type="button" className="menu-toggle" aria-controls="site-menu" aria-expanded={isOpen} aria-label={isOpen ? "Close menu" : "Open menu"} onClick={() => setOpen((value) => !value)}><span>{isOpen ? "CLOSE" : "MENU"}</span>{isOpen ? <X size={21} /> : <Menu size={21} />}</button></div>
       </div>
       <nav id="site-menu" className={`site-menu ${isOpen ? "is-open" : ""}`} aria-label="Main navigation" aria-hidden={!isOpen} inert={!isOpen} onClick={(event) => event.target === event.currentTarget && setOpen(false)}>

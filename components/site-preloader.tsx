@@ -16,7 +16,7 @@ export function SitePreloader() {
       aria-hidden="true"
     >
       <div className="preloader-rail preloader-rail-top" aria-hidden="true">
-        <span>PROJECT JERICO / 2026</span>
+        <span>JERIQON / 2026</span>
         <span>INDEPENDENT DIGITAL PRACTICE</span>
       </div>
 
